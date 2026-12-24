@@ -13,6 +13,7 @@
     --ink-soft: #4e5c66;
     --clay: #b86246;
     --clay-dark: #954c35;
+    --error: #b3261e;
     --sage: #5d7d68;
     --line: #d9d0c1;
     --card: #fffdf8;
@@ -254,6 +255,43 @@
   .focus-title { font-family: var(--serif); font-size: 1.8rem; margin: 14px 0 8px; }
   .focus-meta { font-size: 0.94rem; color: var(--ink-soft); margin: 0; }
 
+  /* Birth profile */
+  .bp-fields { display: grid; gap: 14px; margin-top: 18px; text-align: left; }
+  .bp-field { display: grid; gap: 6px; }
+  .bp-field label { font-weight: 650; font-size: 0.92rem; }
+  .bp-hint { font-weight: 400; font-size: 0.82rem; color: var(--ink-soft); }
+  .bp-input {
+    width: 100%; border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; font: inherit; background: var(--paper-deep); color: var(--ink);
+  }
+  .bp-input.invalid { border-color: var(--error); background: #fdf1ef; }
+  .bp-input:disabled { opacity: 0.55; cursor: not-allowed; }
+  .bp-error { display: none; margin: 0; color: var(--error); font-size: 0.82rem; }
+  .bp-error.show { display: block; }
+  .bp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bp-check {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.92rem; color: var(--ink-soft); cursor: pointer;
+  }
+  .bp-check input { width: 18px; height: 18px; }
+  .bp-note { color: var(--ink-soft); font-size: 0.86rem; margin: 2px 0 0; }
+  .bp-summary {
+    margin-top: 22px; text-align: left;
+    background: var(--paper-deep); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .bp-summary h4 { font-family: var(--serif); font-size: 1.12rem; margin: 0 0 10px; }
+  .bp-summary-row {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 5px 0; font-size: 0.92rem; border-top: 1px solid var(--line);
+  }
+  .bp-summary-row:first-of-type { border-top: none; }
+  .bp-summary-row span:first-child { color: var(--ink-soft); }
+  .bp-summary-row span:last-child { font-weight: 650; text-align: right; }
+  .bp-summary-actions {
+    display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap;
+  }
+
   /* Hash routes */
   .route { display: none; padding: 56px 0; }
   body[data-route="today"] .home-section,
@@ -415,6 +453,7 @@
     .wrap { width: min(100% - 28px, 1080px); }
     .grid { grid-template-columns: 1fr; }
     .golden-list { grid-template-columns: 1fr; }
+    .bp-row { grid-template-columns: 1fr; }
     .price-wrap { padding: 28px 22px; }
     section { padding: 56px 0; }
   }
@@ -483,7 +522,7 @@
       <div class="onboard" id="onboard">
         <div class="onboard-card">
           <div class="onboard-step active" data-step="1">
-            <div class="onboard-progress"><span>Step 1 of 4</span><span>Welcome</span></div>
+            <div class="onboard-progress"><span>Step 1 of 5</span><span>Welcome</span></div>
             <h3>A calmer way to plan</h3>
             <p class="lede" style="margin:14px 0 0;">Before you see your year, tell Samaya what you are working toward and how you like to move through the day. It is not a sign-up, and it does not leave your browser.</p>
             <div class="onboard-actions">
@@ -493,7 +532,7 @@
           </div>
 
           <div class="onboard-step" data-step="2">
-            <div class="onboard-progress"><span>Step 2 of 4</span><span>Goal</span></div>
+            <div class="onboard-progress"><span>Step 2 of 5</span><span>Goal</span></div>
             <h3>What are you nurturing this year?</h3>
             <div class="option-list" data-group="goal" role="group" aria-label="Choose one goal">
               <button class="option" type="button" data-value="career">
@@ -516,7 +555,7 @@
           </div>
 
           <div class="onboard-step" data-step="3">
-            <div class="onboard-progress"><span>Step 3 of 4</span><span>Pacing</span></div>
+            <div class="onboard-progress"><span>Step 3 of 5</span><span>Pacing</span></div>
             <h3>How should Samaya pace your year?</h3>
             <div class="option-list" data-group="style" role="group" aria-label="Choose one planning style">
               <button class="option" type="button" data-value="quiet">
@@ -538,12 +577,64 @@
             </div>
           </div>
 
-          <div class="onboard-step summary-card" data-step="4">
-            <div class="onboard-progress"><span>Step 4 of 4</span><span>Saved</span></div>
+          <div class="onboard-step" data-step="4">
+            <div class="onboard-progress"><span>Step 4 of 5</span><span>Birth profile</span></div>
+            <h3>Add your birth details</h3>
+            <p class="lede" style="margin:12px 0 0;">Optional, but useful for a more personal year ahead. Everything stays on this device only.</p>
+            <form id="birth-form" class="bp-fields" novalidate>
+              <div class="bp-field">
+                <label for="bp-name">Display name <span class="bp-hint">(optional)</span></label>
+                <input id="bp-name" class="bp-input" type="text" maxlength="60" autocomplete="off" placeholder="What should Samaya call you?">
+              </div>
+              <div class="bp-field">
+                <label for="bp-date">Birth date <span class="bp-hint">(required)</span></label>
+                <input id="bp-date" class="bp-input" type="date" autocomplete="off">
+                <p class="bp-error" id="bp-date-error" role="alert"></p>
+              </div>
+              <div class="bp-field">
+                <label for="bp-time">Birth time <span class="bp-hint">(optional)</span></label>
+                <input id="bp-time" class="bp-input" type="time">
+                <label class="bp-check" for="bp-unknown-time">
+                  <input id="bp-unknown-time" type="checkbox">
+                  <span>I don't know my birth time</span>
+                </label>
+                <p class="bp-error" id="bp-time-error" role="alert"></p>
+              </div>
+              <div class="bp-row">
+                <div class="bp-field">
+                  <label for="bp-city">City <span class="bp-hint">(required)</span></label>
+                  <input id="bp-city" class="bp-input" type="text" maxlength="80" autocomplete="off" placeholder="Where were you born?">
+                  <p class="bp-error" id="bp-city-error" role="alert"></p>
+                </div>
+                <div class="bp-field">
+                  <label for="bp-country">Country <span class="bp-hint">(required)</span></label>
+                  <input id="bp-country" class="bp-input" type="text" maxlength="80" autocomplete="off" placeholder="Country">
+                  <p class="bp-error" id="bp-country-error" role="alert"></p>
+                </div>
+              </div>
+              <p class="bp-note">This profile is stored only in your browser. You can edit or clear it from the summary.</p>
+              <div class="onboard-actions" style="margin-top:6px;">
+                <button class="btn btn-quiet" type="button" data-action="back">Back</button>
+                <button class="btn btn-primary" type="button" data-action="saveProfile">Save profile</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="onboard-step summary-card" data-step="5">
+            <div class="onboard-progress"><span>Step 5 of 5</span><span>Saved</span></div>
             <h3>Your plan focus</h3>
             <p class="focus-title" id="focus-heading">Set your pace</p>
             <p class="focus-meta" id="focus-summary">This will appear here once you choose a goal and a planning style.</p>
-            <div class="onboard-actions" style="justify-content:center;">
+            <div class="bp-summary" id="bp-summary" hidden>
+              <h4>Your birth profile</h4>
+              <div class="bp-summary-row"><span>Name</span><span id="bp-summary-name">—</span></div>
+              <div class="bp-summary-row"><span>Birth date</span><span id="bp-summary-date">—</span></div>
+              <div class="bp-summary-row"><span>Birth time</span><span id="bp-summary-time">—</span></div>
+              <div class="bp-summary-row"><span>Birth place</span><span id="bp-summary-place">—</span></div>
+            </div>
+            <div class="bp-summary-actions">
+              <button class="btn btn-quiet" type="button" data-action="editProfile">Edit profile</button>
+              <button class="btn btn-quiet" type="button" data-action="clearProfile">Clear profile</button>
               <button class="btn btn-quiet" type="button" data-action="restart">Start again</button>
             </div>
             <p class="fine">Stored only in this browser. Clear your site data to remove it.</p>
@@ -792,12 +883,31 @@
 (function () {
   "use strict";
   const KEY = "samaya.onboarding.v1";
+  const BIRTH_KEY = "samaya.birthProfile.v1";
   const state = { step: 1, goal: null, style: null };
   const stepEls = Array.from(document.querySelectorAll("#onboard [data-step]"));
   const groupEls = document.querySelectorAll(".option-list");
   const focusHeading = document.getElementById("focus-heading");
   const focusSummary = document.getElementById("focus-summary");
   const buttons = document.querySelectorAll("#onboard .btn");
+
+  const birthForm = document.getElementById("birth-form");
+  const birthName = document.getElementById("bp-name");
+  const birthDate = document.getElementById("bp-date");
+  const birthTime = document.getElementById("bp-time");
+  const birthUnknown = document.getElementById("bp-unknown-time");
+  const birthCity = document.getElementById("bp-city");
+  const birthCountry = document.getElementById("bp-country");
+  const dateError = document.getElementById("bp-date-error");
+  const timeError = document.getElementById("bp-time-error");
+  const cityError = document.getElementById("bp-city-error");
+  const countryError = document.getElementById("bp-country-error");
+  const bpSummary = document.getElementById("bp-summary");
+  const bpSummaryName = document.getElementById("bp-summary-name");
+  const bpSummaryDate = document.getElementById("bp-summary-date");
+  const bpSummaryTime = document.getElementById("bp-summary-time");
+  const bpSummaryPlace = document.getElementById("bp-summary-place");
+  let birthState = null;
 
   const goalCopy = {
     career: { name: "Career", line: "Momentum for work, projects, and the kind of impact you want to be known for." },
@@ -820,11 +930,22 @@
   function safeRemove() {
     try { window.localStorage.removeItem(KEY); } catch (e) {}
   }
+  function safeBirthGet() {
+    try { return JSON.parse(window.localStorage.getItem(BIRTH_KEY)); } catch (e) { return null; }
+  }
+  function safeBirthSet(value) {
+    try { window.localStorage.setItem(BIRTH_KEY, JSON.stringify(value)); return true; }
+    catch (e) { return false; }
+  }
+  function safeBirthRemove() {
+    try { window.localStorage.removeItem(BIRTH_KEY); } catch (e) {}
+  }
 
   function setStep(n) {
     state.step = n;
     stepEls.forEach((el) => el.classList.toggle("active", Number(el.dataset.step) === n));
-    if (n === 4) renderSummary();
+    if (n === 4) prefillBirth();
+    if (n === 5) { renderSummary(); renderBirthSummary(); }
   }
   function syncContinue() {
     document.querySelectorAll('[data-action="next"]').forEach((btn) => {
@@ -871,14 +992,110 @@
       focusSummary.textContent = "This will appear here once you choose a goal and a planning style.";
     }
   }
+  function formatDate(key) {
+    if (!key) return "—";
+    const d = new Date(key + "T00:00:00");
+    if (isNaN(d.getTime())) return key;
+    return d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+  }
+  function formatTime(t) {
+    if (!t) return "Unknown birth time";
+    const m = String(t).match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return t;
+    let h = Number(m[1]);
+    const min = m[2];
+    const ampm = h >= 12 ? "PM" : "AM";
+    h = h % 12;
+    if (h === 0) h = 12;
+    return h + ":" + min + " " + ampm;
+  }
+  function setError(input, errEl, message) {
+    if (message) {
+      input.classList.add("invalid");
+      errEl.textContent = message;
+      errEl.classList.add("show");
+    } else {
+      input.classList.remove("invalid");
+      errEl.textContent = "";
+      errEl.classList.remove("show");
+    }
+  }
+  function validateBirth() {
+    let ok = true;
+    const rawDate = birthDate.value;
+    const date = rawDate ? new Date(rawDate + "T00:00:00") : null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let dateMsg = "";
+    if (!rawDate) dateMsg = "Please enter your birth date.";
+    else if (isNaN(date.getTime())) dateMsg = "That doesn't look like a valid date.";
+    else if (date > today) dateMsg = "Birth date can't be in the future.";
+    setError(birthDate, dateError, dateMsg);
+    if (dateMsg) ok = false;
+
+    let timeMsg = "";
+    if (birthTime.value && !/^\d{1,2}:\d{2}$/.test(birthTime.value)) timeMsg = "That doesn't look like a valid time.";
+    setError(birthTime, timeError, timeMsg);
+    if (timeMsg) ok = false;
+
+    const city = birthCity.value.trim();
+    const country = birthCountry.value.trim();
+    setError(birthCity, cityError, city ? "" : "Please enter a city.");
+    setError(birthCountry, countryError, country ? "" : "Please enter a country.");
+    if (!city || !country) ok = false;
+
+    return { ok, name: birthName.value.trim(), birthDate: rawDate, birthTime: birthTime.value || null, city: city, country: country };
+  }
+  function renderBirthSummary() {
+    if (!bpSummary) return;
+    const p = birthState || safeBirthGet();
+    if (!p) {
+      bpSummary.hidden = true;
+      return;
+    }
+    bpSummary.hidden = false;
+    bpSummaryName.textContent = p.name || "Not given";
+    bpSummaryDate.textContent = formatDate(p.birthDate);
+    bpSummaryTime.textContent = p.birthTime ? formatTime(p.birthTime) : "Unknown birth time";
+    bpSummaryPlace.textContent = [p.city, p.country].filter(Boolean).join(", ");
+  }
+  function prefillBirth() {
+    const p = birthState || safeBirthGet();
+    birthName.value = (p && p.name) || "";
+    birthDate.value = (p && p.birthDate) || "";
+    birthTime.value = (p && p.birthTime) || "";
+    birthCity.value = (p && p.city) || "";
+    birthCountry.value = (p && p.country) || "";
+    birthUnknown.checked = !(p && p.birthTime);
+    birthTime.disabled = birthUnknown.checked;
+    [dateError, timeError, cityError, countryError].forEach((e) => { e.textContent = ""; e.classList.remove("show"); });
+    [birthDate, birthTime, birthCity, birthCountry].forEach((inp) => inp.classList.remove("invalid"));
+  }
+  function saveProfile() {
+    const res = validateBirth();
+    if (!res.ok) return;
+    const profile = {
+      name: res.name || null,
+      birthDate: res.birthDate,
+      birthTime: res.birthTime,
+      city: res.city,
+      country: res.country,
+      savedAt: new Date().toISOString()
+    };
+    birthState = profile;
+    safeBirthSet(profile);
+    setStep(5);
+  }
+
   function restore() {
     const saved = safeGet();
+    birthState = safeBirthGet();
     if (saved && saved.goal && saved.style) {
       state.goal = saved.goal;
       state.style = saved.style;
       selectOption("goal", saved.goal);
       selectOption("style", saved.style);
-      setStep(4);
+      setStep(5);
     } else {
       setStep(1);
     }
@@ -896,6 +1113,15 @@
           safeSet({ goal: state.goal, style: state.style, savedAt: new Date().toISOString() });
           setStep(4);
         }
+      } else if (action === "saveProfile") {
+        saveProfile();
+      } else if (action === "editProfile") {
+        setStep(4);
+      } else if (action === "clearProfile") {
+        safeBirthRemove();
+        birthState = null;
+        prefillBirth();
+        renderBirthSummary();
       } else if (action === "restart") {
         clearOptions();
         safeRemove();
@@ -911,6 +1137,24 @@
       selectOption(list.dataset.group, btn.dataset.value);
     });
   });
+
+  if (birthForm) {
+    birthForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      saveProfile();
+    });
+    birthDate.addEventListener("input", () => setError(birthDate, dateError, ""));
+    birthTime.addEventListener("input", () => setError(birthTime, timeError, ""));
+    birthCity.addEventListener("input", () => setError(birthCity, cityError, ""));
+    birthCountry.addEventListener("input", () => setError(birthCountry, countryError, ""));
+    birthUnknown.addEventListener("change", () => {
+      birthTime.disabled = birthUnknown.checked;
+      if (birthUnknown.checked) {
+        birthTime.value = "";
+        setError(birthTime, timeError, "");
+      }
+    });
+  }
 
   document.addEventListener("DOMContentLoaded", restore);
 })();
