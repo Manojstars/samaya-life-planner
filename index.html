@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samaya Life Planner — Plan your year by rhythm, not by pressure</title>
+<meta name="description" content="Samaya Life Planner is a calm, chart-aware planner for the year ahead: daily timing, quiet-sky windows, habits, and reflections in one private place.">
+<style>
+  :root {
+    --paper: #f6f2ea;
+    --paper-deep: #ece5d8;
+    --ink: #202a32;
+    --ink-soft: #4e5c66;
+    --clay: #b86246;
+    --clay-dark: #954c35;
+    --sage: #5d7d68;
+    --line: #d9d0c1;
+    --card: #fffdf8;
+    --radius: 18px;
+    --shadow: 0 14px 36px rgba(32, 42, 50, 0.08);
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: ui-serif, Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--ink); color: #fff; padding: 10px 14px;
+  }
+  .skip:focus { left: 12px; top: 12px; z-index: 10; }
+
+  /* Header */
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    background: rgba(246, 242, 234, 0.92);
+    position: sticky; top: 0; z-index: 5;
+    backdrop-filter: blur(8px);
+  }
+  .topbar .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 68px; gap: 20px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -0.02em; }
+  .mark {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--ink); position: relative; flex: none;
+  }
+  .mark::before {
+    content: ""; position: absolute; inset: 6px;
+    border-radius: 50%; border: 2px solid var(--paper);
+    clip-path: polygon(0 0, 100% 0, 100% 55%, 0 55%);
+  }
+  .mark::after {
+    content: ""; position: absolute; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--clay); right: 5px; bottom: 5px;
+  }
+  .nav { display: flex; align-items: center; gap: 24px; }
+  .nav a { text-decoration: none; font-size: 0.94rem; color: var(--ink-soft); }
+  .nav a:hover { color: var(--ink); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 13px 22px; border-radius: 999px;
+    font-weight: 650; font-size: 0.96rem; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--clay); color: #fff; }
+  .btn-primary:hover { background: var(--clay-dark); }
+  .btn-quiet { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-quiet:hover { background: var(--paper-deep); }
+  .btn-sm { padding: 9px 16px; font-size: 0.9rem; }
+
+  /* Hero */
+  .hero { padding: 72px 0 84px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px; align-items: center;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--clay-dark); margin-bottom: 18px;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; margin: 0; }
+  h1 { font-size: clamp(2.35rem, 4.6vw, 3.6rem); line-height: 1.12; }
+  h2 { font-size: clamp(1.85rem, 3.2vw, 2.55rem); line-height: 1.2; }
+  h3 { font-size: 1.18rem; line-height: 1.3; }
+  .lede { font-size: 1.1rem; color: var(--ink-soft); max-width: 48ch; margin: 22px 0 30px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .fine { font-size: 0.86rem; color: var(--ink-soft); margin-top: 16px; }
+
+  /* CSS-only preview card */
+  .preview {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 24px; padding: 22px; box-shadow: var(--shadow);
+    transform: rotate(1.2deg);
+  }
+  .preview-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    font-size: 0.85rem; color: var(--ink-soft);
+  }
+  .pill { background: var(--paper-deep); border-radius: 999px; padding: 4px 11px; font-size: 0.76rem; font-weight: 650; color: var(--ink); }
+  .preview-title { font-family: var(--serif); font-size: 1.35rem; margin: 18px 0 4px; }
+  .preview-sub { font-size: 0.86rem; color: var(--ink-soft); margin: 0 0 16px; }
+  .skybar { display: flex; gap: 8px; margin-bottom: 18px; }
+  .orb {
+    flex: 1; height: 74px; border-radius: 12px; position: relative;
+    background: linear-gradient(160deg, #e8efe8, #f5eee2);
+    border: 1px solid var(--line);
+  }
+  .orb::after {
+    content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--clay); top: 24px; left: 50%; transform: translateX(-50%);
+    box-shadow: 0 0 0 6px rgba(184, 98, 70, 0.16);
+  }
+  .orb:nth-child(2)::after { background: var(--sage); box-shadow: 0 0 0 6px rgba(93, 125, 104, 0.16); }
+  .orb:nth-child(3)::after { background: var(--ink); box-shadow: 0 0 0 6px rgba(32, 42, 50, 0.12); }
+  .slot {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 12px; margin-bottom: 8px; font-size: 0.9rem;
+  }
+  .slot time { font-weight: 700; min-width: 62px; font-variant-numeric: tabular-nums; }
+  .slot span { color: var(--ink-soft); }
+  .slot.good { border-color: rgba(93, 125, 104, 0.45); background: #f2f7f2; }
+  .slot.quiet { border-style: dashed; color: var(--ink-soft); }
+  .preview-foot {
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 0.8rem; color: var(--ink-soft);
+  }
+
+  /* Section framing */
+  section { padding: 76px 0; }
+  .band { background: var(--paper-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-head { max-width: 62ch; margin-bottom: 36px; }
+  .section-head p { color: var(--ink-soft); margin: 12px 0 0; }
+
+  /* Features */
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--paper-deep); color: var(--clay-dark);
+    font-weight: 700; font-size: 0.85rem; margin-bottom: 16px;
+  }
+  .card p { color: var(--ink-soft); font-size: 0.94rem; margin: 10px 0 0; }
+
+  /* Pricing teaser */
+  .price-wrap {
+    display: grid; grid-template-columns: 1fr 0.9fr;
+    gap: 32px; align-items: center;
+    background: var(--ink); color: #f7f3ec;
+    border-radius: 26px; padding: 42px;
+  }
+  .price-wrap h2 { color: #fff; }
+  .price-wrap .section-head p { color: #c9d1d4; }
+  .price-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px; padding: 26px;
+  }
+  .price-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: #c9d1d4; }
+  .price { font-family: var(--serif); font-size: 3.1rem; line-height: 1.1; margin: 8px 0 4px; }
+  .price small { font-family: var(--sans); font-size: 0.9rem; color: #c9d1d4; font-weight: 400; }
+  .price-list { list-style: none; padding: 0; margin: 18px 0 22px; font-size: 0.92rem; }
+  .price-list li { padding: 6px 0 6px 22px; position: relative; color: #e6e9e7; }
+  .price-list li::before { content: "✓"; position: absolute; left: 0; color: #a9cbb4; font-weight: 700; }
+  .price-note { font-size: 0.82rem; color: #b9c3c6; margin-top: 14px; }
+
+  /* FAQ */
+  .faq { max-width: 760px; margin: 0 auto; }
+  details {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 0 20px; margin-bottom: 12px;
+  }
+  summary {
+    cursor: pointer; font-weight: 650; padding: 18px 0;
+    list-style: none; display: flex; justify-content: space-between; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--clay-dark); font-size: 1.25rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0 0 18px; color: var(--ink-soft); font-size: 0.96rem; }
+
+  /* Final CTA */
+  .cta {
+    text-align: center; background: var(--paper-deep);
+    border: 1px solid var(--line); border-radius: 26px;
+    padding: 56px 28px;
+  }
+  .cta h2 { max-width: 24ch; margin: 0 auto; }
+  .cta p { color: var(--ink-soft); max-width: 54ch; margin: 16px auto 26px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 32px 0 40px; font-size: 0.85rem; color: var(--ink-soft); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .disclaimer { margin-top: 14px; max-width: 78ch; }
+
+  /* Onboarding */
+  .onboard { max-width: 680px; margin: 0 auto; }
+  .onboard-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);
+  }
+  .onboard-step { display: none; }
+  .onboard-step.active { display: block; }
+  .onboard-progress {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 18px;
+  }
+  .option-list { display: grid; gap: 12px; }
+  .option {
+    display: block; text-align: left; width: 100%;
+    background: var(--paper-deep); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 18px;
+    font: inherit; color: var(--ink); cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .option:hover { background: #f5efe4; }
+  .option.selected { background: var(--clay); border-color: var(--clay-dark); color: #fff; }
+  .option .opt-title { display: block; font-weight: 700; margin-bottom: 4px; }
+  .option .opt-desc { display: block; font-size: 0.88rem; color: var(--ink-soft); }
+  .option.selected .opt-desc { color: rgba(255, 255, 255, 0.82); }
+  .onboard-actions {
+    display: flex; justify-content: space-between; gap: 12px;
+    margin-top: 22px;
+  }
+  .onboard-actions .btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .summary-card { text-align: center; }
+  .focus-title { font-family: var(--serif); font-size: 1.8rem; margin: 14px 0 8px; }
+  .focus-meta { font-size: 0.94rem; color: var(--ink-soft); margin: 0; }
+
+  /* Hash routes */
+  .route { display: none; padding: 56px 0; }
+  body[data-route="today"] .home-section,
+  body[data-route="calendar"] .home-section,
+  body[data-route="golden"] .home-section,
+  body[data-route="habits"] .home-section,
+  body[data-route="journal"] .home-section { display: none; }
+  body[data-route="today"] #route-today { display: block; }
+  body[data-route="calendar"] #route-calendar { display: block; }
+  body[data-route="golden"] #route-golden { display: block; }
+  body[data-route="habits"] #route-habits { display: block; }
+  body[data-route="journal"] #route-journal { display: block; }
+
+  .route-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+    max-width: 680px; margin: 0 auto;
+  }
+  .route-card.wide { max-width: 900px; }
+  .route-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; margin-bottom: 18px;
+  }
+  .route-date { font-weight: 700; font-size: 1rem; }
+  .field-row { display: flex; gap: 10px; margin: 14px 0; }
+  .field-row input {
+    flex: 1; min-width: 0; border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+    font: inherit; background: var(--paper-deep); color: var(--ink);
+  }
+  .task-list, .event-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+  .task-item, .event-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border: 1px solid var(--line);
+    border-radius: 12px; background: var(--paper);
+  }
+  .task-item.done .task-title { text-decoration: line-through; opacity: 0.65; }
+  .task-title, .event-title { flex: 1; min-width: 0; }
+  .task-item input[type="checkbox"], .event-item input[type="checkbox"] { width: 18px; height: 18px; }
+  .icon-btn {
+    border: none; background: transparent; cursor: pointer;
+    color: var(--clay-dark); font-size: 1.15rem; line-height: 1;
+    padding: 6px;
+  }
+  .icon-btn:hover { color: var(--clay); }
+  .route-empty { color: var(--ink-soft); font-size: 0.92rem; margin: 16px 0 0; }
+
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .cal-title { font-family: var(--serif); font-size: 1.55rem; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  #cal-days { display: contents; }
+  .cal-weekday { text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); padding: 6px 0; }
+  .cal-day {
+    position: relative; height: 52px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card);
+    cursor: pointer; font: inherit; color: var(--ink);
+  }
+  .cal-day.blank { border: 0; background: transparent; cursor: default; }
+  .cal-day.selected { background: var(--clay); border-color: var(--clay-dark); color: #fff; }
+  .cal-day.today { border-color: var(--clay); box-shadow: inset 0 0 0 2px rgba(184, 98, 70, 0.18); }
+  .cal-day.has-events::after {
+    content: ""; position: absolute; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--sage);
+    bottom: 6px; left: 50%; transform: translateX(-50%);
+  }
+  .cal-day.selected.has-events::after { background: #fff; }
+  .cal-selected { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .cal-selected h3 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 4px; }
+
+  /* Golden days */
+  .golden-note { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 16px; }
+  .golden-list {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+  }
+  .golden-day {
+    display: flex; flex-direction: column; gap: 8px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--card); padding: 12px;
+  }
+  .golden-day.is-golden { border-color: rgba(184, 98, 70, 0.45); background: #fbf4ee; }
+  .golden-day-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .golden-day-num { font-weight: 700; font-size: 1.05rem; }
+  .golden-day-name { font-size: 0.84rem; color: var(--ink-soft); }
+  .golden-badge {
+    display: none; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--clay-dark); background: rgba(184, 98, 70, 0.12);
+    border-radius: 999px; padding: 3px 8px;
+  }
+  .golden-day.is-golden .golden-badge { display: inline-block; }
+  .golden-star {
+    border: none; background: transparent; cursor: pointer;
+    font-size: 1.25rem; color: var(--line); padding: 4px;
+  }
+  .golden-star[aria-pressed="true"] { color: var(--clay); }
+  .golden-star:hover { color: var(--clay); }
+  .golden-saved { margin: 16px 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+  .golden-day-desc { font-size: 0.86rem; color: var(--ink-soft); margin: 0; }
+  .golden-day-weekday { font-size: 0.84rem; color: var(--ink-soft); }
+
+  /* Habits */
+  .habit-form { display: flex; gap: 10px; margin: 14px 0; }
+  .habit-form input {
+    flex: 1; min-width: 0; border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+    font: inherit; background: var(--paper-deep); color: var(--ink);
+  }
+  .habit-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+  .habit-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border: 1px solid var(--line);
+    border-radius: 12px; background: var(--paper);
+  }
+  .habit-item.done .habit-name { text-decoration: line-through; opacity: 0.65; }
+  .habit-name { flex: 1; min-width: 0; }
+  .habit-item input[type="checkbox"] { width: 18px; height: 18px; }
+  .habit-streak {
+    min-width: 64px; text-align: center; background: var(--paper-deep);
+    padding: 6px 8px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 650; color: var(--ink-soft);
+  }
+
+  /* Journal */
+  .journal-form { display: grid; gap: 10px; margin-bottom: 18px; }
+  .journal-form-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .journal-form input[type="date"] {
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; font: inherit; background: var(--paper-deep); color: var(--ink);
+  }
+  .journal-form textarea {
+    min-height: 120px; resize: vertical;
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px; font: inherit; background: var(--paper-deep); color: var(--ink);
+  }
+  .journal-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .journal-entry {
+    border: 1px solid var(--line); background: var(--paper-deep);
+    border-radius: 12px; padding: 14px;
+  }
+  .journal-entry-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 6px;
+  }
+  .journal-date { font-weight: 700; }
+  .journal-entry p { margin: 0; color: var(--ink-soft); }
+
+  :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .price-wrap { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 60px; }
+    .preview { transform: none; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .golden-list { grid-template-columns: repeat(2, 1fr); }
+    .nav a:not(.btn) { display: none; }
+  }
+  @media (max-width: 560px) {
+    .wrap { width: min(100% - 28px, 1080px); }
+    .grid { grid-template-columns: 1fr; }
+    .golden-list { grid-template-columns: 1fr; }
+    .price-wrap { padding: 28px 22px; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Samaya</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Inside</a>
+      <a href="#today">Today</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#golden">Golden</a>
+      <a href="#habits">Habits</a>
+      <a href="#journal">Journal</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a class="btn btn-primary btn-sm" href="#join">Get early access</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top" class="hero home-section">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">A planner with a sense of timing</span>
+        <h1>Plan the year ahead at your own pace.</h1>
+        <p class="lede">Samaya brings your calendar, daily priorities, habits, and quiet-sky windows into one calm place, shaped around your own birth chart rather than a generic horoscope.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">Get early access</a>
+          <a class="btn btn-quiet" href="#features">See what's inside</a>
+        </div>
+        <p class="fine">Made for web, phone, and tablet. One private account, no subscription to babysit.</p>
+      </div>
+
+      <div class="preview" aria-label="Preview of a Samaya day plan">
+        <div class="preview-head">
+          <span>Sample day · 14 May</span>
+          <span class="pill">Rhythm view</span>
+        </div>
+        <p class="preview-title">A day with room to breathe</p>
+        <p class="preview-sub">Three open slots, one quiet window, no crowded to-do list.</p>
+        <div class="skybar" aria-hidden="true">
+          <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+        </div>
+        <div class="slot good"><time>09:00</time><span>Deep work · bright window</span></div>
+        <div class="slot"><time>13:30</time><span>Walk and errands</span></div>
+        <div class="slot quiet"><time>16:00</time><span>Quiet Moon · leave unscheduled</span></div>
+        <div class="slot"><time>19:00</time><span>Journal, three lines</span></div>
+        <div class="preview-foot">Illustrative sample. Every timing note explains itself in plain words.</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="onboarding" class="band home-section">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center; margin:0 auto 34px;">
+        <span class="eyebrow">Personal focus</span>
+        <h2>Two quick choices. Your year, your pace.</h2>
+        <p>Use this local setup to shape how Samaya reads your goals. Nothing is sent anywhere; it stays on this device only.</p>
+      </div>
+      <div class="onboard" id="onboard">
+        <div class="onboard-card">
+          <div class="onboard-step active" data-step="1">
+            <div class="onboard-progress"><span>Step 1 of 4</span><span>Welcome</span></div>
+            <h3>A calmer way to plan</h3>
+            <p class="lede" style="margin:14px 0 0;">Before you see your year, tell Samaya what you are working toward and how you like to move through the day. It is not a sign-up, and it does not leave your browser.</p>
+            <div class="onboard-actions">
+              <span aria-hidden="true"></span>
+              <button class="btn btn-primary" type="button" data-action="next">Continue</button>
+            </div>
+          </div>
+
+          <div class="onboard-step" data-step="2">
+            <div class="onboard-progress"><span>Step 2 of 4</span><span>Goal</span></div>
+            <h3>What are you nurturing this year?</h3>
+            <div class="option-list" data-group="goal" role="group" aria-label="Choose one goal">
+              <button class="option" type="button" data-value="career">
+                <span class="opt-title">Career</span>
+                <span class="opt-desc">Focus on work, projects, and momentum that moves you forward.</span>
+              </button>
+              <button class="option" type="button" data-value="family">
+                <span class="opt-title">Family</span>
+                <span class="opt-desc">Prioritise closeness, routines, and shared moments that matter.</span>
+              </button>
+              <button class="option" type="button" data-value="health">
+                <span class="opt-title">Health</span>
+                <span class="opt-desc">Build energy, rest, and habits that support your body over time.</span>
+              </button>
+            </div>
+            <div class="onboard-actions">
+              <button class="btn btn-quiet" type="button" data-action="back">Back</button>
+              <button class="btn btn-primary" type="button" data-action="next" disabled>Continue</button>
+            </div>
+          </div>
+
+          <div class="onboard-step" data-step="3">
+            <div class="onboard-progress"><span>Step 3 of 4</span><span>Pacing</span></div>
+            <h3>How should Samaya pace your year?</h3>
+            <div class="option-list" data-group="style" role="group" aria-label="Choose one planning style">
+              <button class="option" type="button" data-value="quiet">
+                <span class="opt-title">Quiet &amp; steady</span>
+                <span class="opt-desc">Fewer, meaningful days. Leave room to rest and reflect.</span>
+              </button>
+              <button class="option" type="button" data-value="balanced">
+                <span class="opt-title">Balanced</span>
+                <span class="opt-desc">A gentle rhythm with enough energy to keep moving.</span>
+              </button>
+              <button class="option" type="button" data-value="momentum">
+                <span class="opt-title">Bold momentum</span>
+                <span class="opt-desc">More active days, sharper cues, and a clear finish line.</span>
+              </button>
+            </div>
+            <div class="onboard-actions">
+              <button class="btn btn-quiet" type="button" data-action="back">Back</button>
+              <button class="btn btn-primary" type="button" data-action="save" disabled>Save my focus</button>
+            </div>
+          </div>
+
+          <div class="onboard-step summary-card" data-step="4">
+            <div class="onboard-progress"><span>Step 4 of 4</span><span>Saved</span></div>
+            <h3>Your plan focus</h3>
+            <p class="focus-title" id="focus-heading">Set your pace</p>
+            <p class="focus-meta" id="focus-summary">This will appear here once you choose a goal and a planning style.</p>
+            <div class="onboard-actions" style="justify-content:center;">
+              <button class="btn btn-quiet" type="button" data-action="restart">Start again</button>
+            </div>
+            <p class="fine">Stored only in this browser. Clear your site data to remove it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band home-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What's inside</span>
+        <h2>One planner, built around your rhythm</h2>
+        <p>Practical planning with an astrological lens. Each suggestion comes with a short reason, so you stay in charge of your day.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>Your chart, alive</h3>
+          <p>Add your birth date, time, and place to see today's sky moving across your own chart, with plain-language notes.</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>Days that fit the goal</h3>
+          <p>Choose what you want to nurture, work, rest, or begin, and browse the year for days marked as supportive, with the why attached.</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Slot your to-dos gently</h3>
+          <p>Dump everything on your mind and get suggested hours for each task, based on your chart and the day's quiet windows.</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>Quiet-sky calendar</h3>
+          <p>See void-of-course Moon periods and planetary hours in your own time zone before they arrive, in week and month views.</p>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>Habits and reflections</h3>
+          <p>Tick off daily rituals, keep short notes, and notice how your energy, sleep, and mood move alongside the lunar cycle.</p>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>Private by design</h3>
+          <p>Wellness notes stay off until you turn them on. Your journal is never sold, never used for ads, and you can export or erase it anytime.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="home-section">
+    <div class="wrap price-wrap">
+      <div class="section-head">
+        <span class="eyebrow" style="color:#e4a58d;">Pricing teaser</span>
+        <h2>One year. One clear price.</h2>
+        <p>A single pass covers the full 2027 calendar, every feature, and all visual themes. No renewal date hiding in the fine print.</p>
+        <p style="color:#c9d1d4;">Early access opens soon; final pricing will be announced before launch.</p>
+      </div>
+      <div class="price-box">
+        <div class="price-label">Founding year pass</div>
+        <div class="price">$59 <small>/ one year</small></div>
+        <div style="color:#c9d1d4; font-size:0.9rem;">Illustrative launch price, subject to change</div>
+        <ul class="price-list">
+          <li>Every day of 2027</li>
+          <li>Chart, calendar, and day alignment</li>
+          <li>All six visual themes</li>
+          <li>Phone, tablet, and laptop</li>
+        </ul>
+        <a class="btn btn-primary" href="#join">Join the early list</a>
+        <p class="price-note">No recurring charge. Full details at checkout when early access opens.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band home-section">
+    <div class="wrap">
+      <div class="section-head" style="margin:0 auto 32px; text-align:center;">
+        <span class="eyebrow">Good to know</span>
+        <h2>Questions, answered plainly</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do I need to know my exact birth time?</summary>
+          <p>No. If you are unsure, Samaya uses noon at your birthplace and labels rising sign and house placements as approximate. You can add the exact time later whenever you find it.</p>
+        </details>
+        <details>
+          <summary>Is this a subscription?</summary>
+          <p>The plan is a single payment for one calendar year, with nothing that renews automatically. Final terms will be shown clearly before you pay.</p>
+        </details>
+        <details>
+          <summary>What if I'm new to astrology?</summary>
+          <p>That is fine. Every reading and timing hint is written in everyday language, and you can ignore any part that does not help you.</p>
+        </details>
+        <details>
+          <summary>Does it work on my phone?</summary>
+          <p>Yes. Samaya is built for the browser on phones, tablets, and laptops, and can be added to your home screen like an app.</p>
+        </details>
+        <details>
+          <summary>What happens to my private notes?</summary>
+          <p>Only your signed-in account can open them. Mood, sleep, water, and cycle tracking stay off until you opt in, and you can download or delete your data yourself.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="home-section">
+    <div class="wrap">
+      <div class="cta">
+        <span class="eyebrow">Early access</span>
+        <h2>Make next year feel a little less rushed.</h2>
+        <p>Samaya Life Planner is preparing to open its doors for 2027. Leave your email to hear when early access begins.</p>
+        <a class="btn btn-primary" href="mailto:hello@samayaplanner.example?subject=Samaya%20early%20access">Get early access</a>
+        <p class="fine">Concept landing page. No payment or sign-up form is active here yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-today" class="route">
+    <div class="wrap">
+      <div class="section-head" style="max-width:52ch;">
+        <span class="eyebrow">Today</span>
+        <h2>One calm day at a time</h2>
+        <p>Add what needs attention, tick it off when it is done, and keep only what still matters.</p>
+      </div>
+      <div class="route-card" id="today-card">
+        <div class="route-head">
+          <span class="route-date" id="today-date"></span>
+          <a class="btn btn-quiet btn-sm" href="#calendar">Open calendar</a>
+        </div>
+        <form id="task-form" class="field-row" aria-label="Add a task for today">
+          <input id="task-title" name="task-title" type="text" required maxlength="80" placeholder="What needs attention today?">
+          <button type="submit" class="btn btn-primary btn-sm">Add</button>
+        </form>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="task-empty" class="route-empty">No tasks yet. Add one above and it stays on this device.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-calendar" class="route">
+    <div class="wrap">
+      <div class="section-head" style="max-width:52ch;">
+        <span class="eyebrow">Calendar</span>
+        <h2>Pick a day, set a simple intention</h2>
+        <p>Events are stored locally by date, so you can move through months without leaving your browser.</p>
+      </div>
+      <div class="route-card wide" id="calendar-card">
+        <div class="cal-head">
+          <button id="cal-prev" class="btn btn-quiet btn-sm" type="button" aria-label="Previous month">←</button>
+          <h3 id="cal-title" class="cal-title"></h3>
+          <button id="cal-next" class="btn btn-quiet btn-sm" type="button" aria-label="Next month">→</button>
+        </div>
+        <div class="cal-grid" aria-label="Month grid">
+          <div class="cal-weekday">Sun</div>
+          <div class="cal-weekday">Mon</div>
+          <div class="cal-weekday">Tue</div>
+          <div class="cal-weekday">Wed</div>
+          <div class="cal-weekday">Thu</div>
+          <div class="cal-weekday">Fri</div>
+          <div class="cal-weekday">Sat</div>
+          <div id="cal-days"></div>
+        </div>
+        <div class="cal-selected">
+          <h3 id="cal-selected-title"></h3>
+          <form id="event-form" class="field-row" aria-label="Add an event for the selected day">
+            <input id="event-title" name="event-title" type="text" required maxlength="80" placeholder="Add a simple event for this day">
+            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+          </form>
+          <ul id="event-list" class="event-list"></ul>
+          <p id="event-empty" class="route-empty">No events yet for this day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-golden" class="route">
+    <div class="wrap">
+      <div class="section-head" style="max-width:58ch;">
+        <span class="eyebrow">Golden days</span>
+        <h2>The next 30 days, marked plainly</h2>
+        <p>A simple local rule highlights days worth noticing. Star a day to keep it; nothing leaves this device.</p>
+      </div>
+      <div class="route-card wide" id="golden-card">
+        <p class="golden-note" id="golden-note"></p>
+        <ul id="golden-list" class="golden-list"></ul>
+        <p class="golden-saved" id="golden-saved"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-habits" class="route">
+    <div class="wrap">
+      <div class="section-head" style="max-width:52ch;">
+        <span class="eyebrow">Habits</span>
+        <h2>Small rituals, kept local</h2>
+        <p>Add a habit, mark it for today, and watch the running count grow.</p>
+      </div>
+      <div class="route-card" id="habits-card">
+        <div class="route-head">
+          <span class="route-date" id="habits-date"></span>
+          <a class="btn btn-quiet btn-sm" href="#today">Open today</a>
+        </div>
+        <form id="habit-form" class="habit-form" aria-label="Add a habit">
+          <input id="habit-name" name="habit-name" type="text" required maxlength="60" placeholder="For example: stretch, read, water plants">
+          <button type="submit" class="btn btn-primary btn-sm">Add</button>
+        </form>
+        <ul id="habit-list" class="habit-list"></ul>
+        <p id="habit-empty" class="route-empty">No habits yet. Add one above and it stays on this device.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-journal" class="route">
+    <div class="wrap">
+      <div class="section-head" style="max-width:52ch;">
+        <span class="eyebrow">Journal</span>
+        <h2>A dated place to think out loud</h2>
+        <p>Write an entry, save it, and return to it later. Entries are stored locally by date.</p>
+      </div>
+      <div class="route-card" id="journal-card">
+        <form id="journal-form" class="journal-form" aria-label="Write a journal entry">
+          <div class="journal-form-row">
+            <input id="journal-date" type="date" aria-label="Entry date">
+            <button type="submit" class="btn btn-primary btn-sm">Save entry</button>
+          </div>
+          <textarea id="journal-text" required maxlength="2000" placeholder="What happened, what you noticed, or what you want to revisit"></textarea>
+        </form>
+        <ul id="journal-list" class="journal-list"></ul>
+        <p id="journal-empty" class="route-empty">No entries yet. Save one above and it stays on this device.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span><strong>Samaya Life Planner</strong> · An independent, clean-room concept</span>
+      <span>© 2026 Samaya</span>
+    </div>
+    <p class="disclaimer">For reflection and personal organisation only. Not medical, legal, or financial advice. Astrological timing is a tool for thoughtful planning, not a prediction of outcomes.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  const KEY = "samaya.onboarding.v1";
+  const state = { step: 1, goal: null, style: null };
+  const stepEls = Array.from(document.querySelectorAll("#onboard [data-step]"));
+  const groupEls = document.querySelectorAll(".option-list");
+  const focusHeading = document.getElementById("focus-heading");
+  const focusSummary = document.getElementById("focus-summary");
+  const buttons = document.querySelectorAll("#onboard .btn");
+
+  const goalCopy = {
+    career: { name: "Career", line: "Momentum for work, projects, and the kind of impact you want to be known for." },
+    family: { name: "Family", line: "More closeness, shared rituals, and room for the people who matter most." },
+    health: { name: "Health", line: "Steadier energy, better rest, and habits that quietly stack over the year." }
+  };
+  const styleCopy = {
+    quiet: { name: "Quiet & steady", line: "Fewer, meaningful days and more room to rest." },
+    balanced: { name: "Balanced", line: "A gentle rhythm that keeps moving without burning out." },
+    momentum: { name: "Bold momentum", line: "Sharper days, stronger cues, and a clear sense of forward motion." }
+  };
+
+  function safeGet() {
+    try { return JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { return null; }
+  }
+  function safeSet(value) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(value)); return true; }
+    catch (e) { return false; }
+  }
+  function safeRemove() {
+    try { window.localStorage.removeItem(KEY); } catch (e) {}
+  }
+
+  function setStep(n) {
+    state.step = n;
+    stepEls.forEach((el) => el.classList.toggle("active", Number(el.dataset.step) === n));
+    if (n === 4) renderSummary();
+  }
+  function syncContinue() {
+    document.querySelectorAll('[data-action="next"]').forEach((btn) => {
+      btn.disabled = (state.step === 2 && !state.goal) || (state.step === 3 && !state.style);
+    });
+    document.querySelectorAll('[data-action="save"]').forEach((btn) => {
+      btn.disabled = !(state.goal && state.style);
+    });
+  }
+  function selectOption(group, value) {
+    state[group] = value;
+    groupEls.forEach((list) => {
+      if (list.dataset.group !== group) return;
+      list.querySelectorAll(".option").forEach((btn) => {
+        const selected = btn.dataset.value === value;
+        btn.classList.toggle("selected", selected);
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    });
+    syncContinue();
+  }
+  function clearOptions() {
+    ["goal", "style"].forEach((group) => {
+      state[group] = null;
+      groupEls.forEach((list) => {
+        if (list.dataset.group !== group) return;
+        list.querySelectorAll(".option").forEach((btn) => {
+          btn.classList.remove("selected");
+          btn.setAttribute("aria-pressed", "false");
+        });
+      });
+    });
+    syncContinue();
+  }
+  function renderSummary() {
+    if (!focusHeading || !focusSummary) return;
+    if (state.goal && state.style) {
+      const goal = goalCopy[state.goal];
+      const style = styleCopy[state.style];
+      focusHeading.textContent = goal.name + " focus, " + style.name.toLowerCase();
+      focusSummary.textContent = "Samaya will organise your days around " + goal.line.toLowerCase() + " with " + style.line.toLowerCase();
+    } else {
+      focusHeading.textContent = "Set your pace";
+      focusSummary.textContent = "This will appear here once you choose a goal and a planning style.";
+    }
+  }
+  function restore() {
+    const saved = safeGet();
+    if (saved && saved.goal && saved.style) {
+      state.goal = saved.goal;
+      state.style = saved.style;
+      selectOption("goal", saved.goal);
+      selectOption("style", saved.style);
+      setStep(4);
+    } else {
+      setStep(1);
+    }
+  }
+
+  buttons.forEach((btn) => {
+    const action = btn.dataset.action;
+    btn.addEventListener("click", () => {
+      if (action === "next") {
+        if (state.step < 3) setStep(state.step + 1);
+      } else if (action === "back") {
+        if (state.step > 1) setStep(state.step - 1);
+      } else if (action === "save") {
+        if (state.goal && state.style) {
+          safeSet({ goal: state.goal, style: state.style, savedAt: new Date().toISOString() });
+          setStep(4);
+        }
+      } else if (action === "restart") {
+        clearOptions();
+        safeRemove();
+        setStep(1);
+      }
+    });
+  });
+
+  groupEls.forEach((list) => {
+    list.addEventListener("click", (event) => {
+      const btn = event.target.closest(".option");
+      if (!btn) return;
+      selectOption(list.dataset.group, btn.dataset.value);
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", restore);
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const TASK_KEY = "samaya.today.v1";
+  const EVENT_KEY = "samaya.calendar.events.v1";
+  const GOLDEN_KEY = "samaya.golden.v1";
+  const HABIT_KEY = "samaya.habits.v1";
+  const JOURNAL_KEY = "samaya.journal.v1";
+  const todayEl = document.getElementById("today-date");
+  const taskForm = document.getElementById("task-form");
+  const taskInput = document.getElementById("task-title");
+  const taskList = document.getElementById("task-list");
+  const taskEmpty = document.getElementById("task-empty");
+  const calPrev = document.getElementById("cal-prev");
+  const calNext = document.getElementById("cal-next");
+  const calTitle = document.getElementById("cal-title");
+  const calDays = document.getElementById("cal-days");
+  const calSelectedTitle = document.getElementById("cal-selected-title");
+  const eventForm = document.getElementById("event-form");
+  const eventInput = document.getElementById("event-title");
+  const eventList = document.getElementById("event-list");
+  const eventEmpty = document.getElementById("event-empty");
+  const goldenNote = document.getElementById("golden-note");
+  const goldenList = document.getElementById("golden-list");
+  const goldenSaved = document.getElementById("golden-saved");
+  const habitForm = document.getElementById("habit-form");
+  const habitInput = document.getElementById("habit-name");
+  const habitList = document.getElementById("habit-list");
+  const habitEmpty = document.getElementById("habit-empty");
+  const habitsDateEl = document.getElementById("habits-date");
+  const journalForm = document.getElementById("journal-form");
+  const journalDate = document.getElementById("journal-date");
+  const journalText = document.getElementById("journal-text");
+  const journalList = document.getElementById("journal-list");
+  const journalEmpty = document.getElementById("journal-empty");
+
+  const now = new Date();
+  const todayKey = dateKey(now);
+  const cursor = new Date(now.getFullYear(), now.getMonth(), 1);
+  let selectedKey = todayKey;
+  let starredGolden = Array.isArray(safeRead(GOLDEN_KEY)) ? safeRead(GOLDEN_KEY) : [];
+
+  function dateKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + d;
+  }
+  function keyDate(key) {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function safeRead(key) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      const value = raw ? JSON.parse(raw) : null;
+      return value;
+    } catch (e) { return null; }
+  }
+  function safeWrite(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+
+  function renderToday() {
+    if (todayEl) todayEl.textContent = now.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    const tasks = Array.isArray(safeRead(TASK_KEY)) ? safeRead(TASK_KEY) : [];
+    taskList.textContent = "";
+    taskEmpty.hidden = tasks.length > 0;
+    tasks.forEach((task) => {
+      const li = document.createElement("li");
+      li.className = "task-item" + (task.completed ? " done" : "");
+      li.dataset.id = task.id;
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.id = "task-" + task.id;
+      checkbox.checked = Boolean(task.completed);
+      checkbox.setAttribute("aria-label", "Mark " + task.title + " complete");
+
+      const label = document.createElement("label");
+      label.className = "task-title";
+      label.htmlFor = checkbox.id;
+      label.textContent = task.title;
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "icon-btn";
+      deleteBtn.setAttribute("aria-label", "Delete " + task.title);
+      deleteBtn.textContent = "×";
+
+      checkbox.addEventListener("change", () => {
+        task.completed = checkbox.checked;
+        safeWrite(TASK_KEY, tasks);
+        renderToday();
+      });
+      deleteBtn.addEventListener("click", () => {
+        const filtered = tasks.filter((t) => t.id !== task.id);
+        safeWrite(TASK_KEY, filtered);
+        renderToday();
+      });
+
+      li.append(checkbox, label, deleteBtn);
+      taskList.appendChild(li);
+    });
+  }
+
+  taskForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const title = taskInput.value.trim();
+    if (!title) return;
+    const tasks = Array.isArray(safeRead(TASK_KEY)) ? safeRead(TASK_KEY) : [];
+    tasks.push({ id: uid(), title, completed: false, createdAt: new Date().toISOString() });
+    safeWrite(TASK_KEY, tasks);
+    taskInput.value = "";
+    renderToday();
+  });
+
+  function renderCalendar() {
+    const year = cursor.getFullYear();
+    const month = cursor.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDay = new Date(year, month, 1).getDay();
+    const eventsByDate = safeRead(EVENT_KEY) || {};
+    calTitle.textContent = new Date(year, month, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+
+    calDays.textContent = "";
+    const blanks = document.createElement("div");
+    blanks.className = "cal-day blank";
+    for (let i = 0; i < firstDay; i++) {
+      const blank = blanks.cloneNode(true);
+      calDays.appendChild(blank);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const day = new Date(year, month, d);
+      const key = dateKey(day);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cal-day" + (key === selectedKey ? " selected" : "") + (key === todayKey ? " today" : "") + (eventsByDate[key] && eventsByDate[key].length ? " has-events" : "");
+      btn.dataset.key = key;
+      btn.setAttribute("aria-label", day.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }));
+      btn.textContent = String(d);
+      btn.addEventListener("click", () => {
+        selectedKey = key;
+        renderCalendar();
+      });
+      calDays.appendChild(btn);
+    }
+
+    const selected = keyDate(selectedKey);
+    const dayEvents = eventsByDate[selectedKey] || [];
+    calSelectedTitle.textContent = selected.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    eventList.textContent = "";
+    eventEmpty.hidden = dayEvents.length > 0;
+    dayEvents.forEach((evt) => {
+      const li = document.createElement("li");
+      li.className = "event-item";
+      li.dataset.id = evt.id;
+
+      const span = document.createElement("span");
+      span.className = "event-title";
+      span.textContent = evt.title;
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "icon-btn";
+      deleteBtn.setAttribute("aria-label", "Delete " + evt.title);
+      deleteBtn.textContent = "×";
+      deleteBtn.addEventListener("click", () => {
+        const store = safeRead(EVENT_KEY) || {};
+        store[selectedKey] = (store[selectedKey] || []).filter((e) => e.id !== evt.id);
+        if (store[selectedKey].length === 0) delete store[selectedKey];
+        safeWrite(EVENT_KEY, store);
+        renderCalendar();
+      });
+
+      li.append(span, deleteBtn);
+      eventList.appendChild(li);
+    });
+  }
+
+  calPrev.addEventListener("click", () => {
+    cursor.setMonth(cursor.getMonth() - 1);
+    selectedKey = dateKey(new Date(cursor.getFullYear(), cursor.getMonth(), 1));
+    renderCalendar();
+  });
+  calNext.addEventListener("click", () => {
+    cursor.setMonth(cursor.getMonth() + 1);
+    selectedKey = dateKey(new Date(cursor.getFullYear(), cursor.getMonth(), 1));
+    renderCalendar();
+  });
+  eventForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const title = eventInput.value.trim();
+    if (!title || !selectedKey) return;
+    const store = safeRead(EVENT_KEY) || {};
+    store[selectedKey] = store[selectedKey] || [];
+    store[selectedKey].push({ id: uid(), title, createdAt: new Date().toISOString() });
+    safeWrite(EVENT_KEY, store);
+    eventInput.value = "";
+    renderCalendar();
+  });
+
+  function isGoldenDate(date) {
+    const start = new Date(date.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((date - start) / 86400000);
+    return dayOfYear % 7 === 3;
+  }
+  function renderGolden() {
+    goldenNote.textContent = "A day is marked golden when its day-of-year leaves a remainder of 3 after division by 7. This is a local planning cue, not an astrological claim.";
+    goldenList.textContent = "";
+    for (let i = 0; i < 30; i++) {
+      const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const key = dateKey(date);
+      const golden = isGoldenDate(date);
+      const starred = starredGolden.indexOf(key) !== -1;
+
+      const li = document.createElement("li");
+      li.className = "golden-day" + (golden ? " is-golden" : "");
+      li.dataset.key = key;
+
+      const head = document.createElement("div");
+      head.className = "golden-day-head";
+
+      const num = document.createElement("span");
+      num.className = "golden-day-num";
+      num.textContent = String(date.getDate());
+
+      const weekday = document.createElement("span");
+      weekday.className = "golden-day-weekday";
+      weekday.textContent = date.toLocaleDateString(undefined, { weekday: "short" });
+
+      const badge = document.createElement("span");
+      badge.className = "golden-badge";
+      badge.textContent = "Golden";
+      badge.hidden = !golden;
+
+      const star = document.createElement("button");
+      star.type = "button";
+      star.className = "golden-star";
+      star.setAttribute("aria-label", "Star " + date.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }));
+      star.setAttribute("aria-pressed", starred ? "true" : "false");
+      star.textContent = starred ? "★" : "☆";
+      star.addEventListener("click", () => {
+        if (starredGolden.indexOf(key) === -1) starredGolden.push(key);
+        else starredGolden = starredGolden.filter((k) => k !== key);
+        safeWrite(GOLDEN_KEY, starredGolden);
+        renderGolden();
+      });
+
+      head.append(num, weekday, badge, star);
+
+      const desc = document.createElement("p");
+      desc.className = "golden-day-desc";
+      desc.textContent = golden ? "A day worth marking for planning or reflection." : "A regular day. You can still star it if it matters to you.";
+
+      li.append(head, desc);
+      goldenList.appendChild(li);
+    }
+    goldenSaved.textContent = starredGolden.length
+      ? "Starred days: " + starredGolden.map((k) => keyDate(k).toLocaleDateString(undefined, { day: "numeric", month: "short" })).join(", ")
+      : "No starred days yet. Tap a star to save one.";
+  }
+
+  function habitStreak(habit) {
+    const done = habit.doneDates || [];
+    if (!done.length) return 0;
+    let streak = 0;
+    const pointer = new Date(now);
+    if (done.indexOf(dateKey(pointer)) === -1) pointer.setDate(pointer.getDate() - 1);
+    while (done.indexOf(dateKey(pointer)) !== -1) {
+      streak++;
+      pointer.setDate(pointer.getDate() - 1);
+    }
+    return streak;
+  }
+  function renderHabits() {
+    if (habitsDateEl) habitsDateEl.textContent = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    const habits = Array.isArray(safeRead(HABIT_KEY)) ? safeRead(HABIT_KEY) : [];
+    habitList.textContent = "";
+    habitEmpty.hidden = habits.length > 0;
+    habits.forEach((habit) => {
+      const li = document.createElement("li");
+      li.className = "habit-item" + ((habit.doneDates || []).indexOf(todayKey) !== -1 ? " done" : "");
+      li.dataset.id = habit.id;
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.id = "habit-" + habit.id;
+      checkbox.checked = (habit.doneDates || []).indexOf(todayKey) !== -1;
+      checkbox.setAttribute("aria-label", "Mark " + habit.name + " done for today");
+
+      const label = document.createElement("label");
+      label.className = "habit-name";
+      label.htmlFor = checkbox.id;
+      label.textContent = habit.name;
+
+      const streak = document.createElement("span");
+      streak.className = "habit-streak";
+      const count = habitStreak(habit);
+      streak.textContent = count + " day" + (count === 1 ? "" : "s");
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "icon-btn";
+      deleteBtn.setAttribute("aria-label", "Delete " + habit.name);
+      deleteBtn.textContent = "×";
+
+      checkbox.addEventListener("change", () => {
+        const key = todayKey;
+        if (checkbox.checked) {
+          habit.doneDates = habit.doneDates || [];
+          if (habit.doneDates.indexOf(key) === -1) habit.doneDates.push(key);
+        } else {
+          habit.doneDates = (habit.doneDates || []).filter((k) => k !== key);
+        }
+        safeWrite(HABIT_KEY, habits);
+        renderHabits();
+      });
+      deleteBtn.addEventListener("click", () => {
+        const filtered = habits.filter((h) => h.id !== habit.id);
+        safeWrite(HABIT_KEY, filtered);
+        renderHabits();
+      });
+
+      li.append(checkbox, label, streak, deleteBtn);
+      habitList.appendChild(li);
+    });
+  }
+  habitForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = habitInput.value.trim();
+    if (!name) return;
+    const habits = Array.isArray(safeRead(HABIT_KEY)) ? safeRead(HABIT_KEY) : [];
+    habits.push({ id: uid(), name, doneDates: [], createdAt: new Date().toISOString() });
+    safeWrite(HABIT_KEY, habits);
+    habitInput.value = "";
+    renderHabits();
+  });
+
+  function renderJournal() {
+    if (!journalDate.value) journalDate.value = todayKey;
+    const entries = Array.isArray(safeRead(JOURNAL_KEY)) ? safeRead(JOURNAL_KEY) : [];
+    entries.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.createdAt || "").localeCompare(b.createdAt || "")));
+    journalList.textContent = "";
+    journalEmpty.hidden = entries.length > 0;
+    entries.forEach((entry) => {
+      const li = document.createElement("li");
+      li.className = "journal-entry";
+      li.dataset.id = entry.id;
+
+      const head = document.createElement("div");
+      head.className = "journal-entry-head";
+      const dateLabel = document.createElement("span");
+      dateLabel.className = "journal-date";
+      const entryDate = keyDate(entry.date);
+      dateLabel.textContent = entryDate.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "icon-btn";
+      deleteBtn.setAttribute("aria-label", "Delete journal entry from " + entryDate.toLocaleDateString());
+      deleteBtn.textContent = "×";
+      deleteBtn.addEventListener("click", () => {
+        const filtered = (safeRead(JOURNAL_KEY) || []).filter((e) => e.id !== entry.id);
+        safeWrite(JOURNAL_KEY, filtered);
+        renderJournal();
+      });
+
+      head.append(dateLabel, deleteBtn);
+      const text = document.createElement("p");
+      text.className = "journal-text";
+      text.textContent = entry.text;
+      li.append(head, text);
+      journalList.appendChild(li);
+    });
+  }
+  journalForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const text = journalText.value.trim();
+    const date = journalDate.value || todayKey;
+    if (!text || !date) return;
+    const entries = Array.isArray(safeRead(JOURNAL_KEY)) ? safeRead(JOURNAL_KEY) : [];
+    entries.push({ id: uid(), date, text, createdAt: new Date().toISOString() });
+    safeWrite(JOURNAL_KEY, entries);
+    journalText.value = "";
+    renderJournal();
+  });
+
+  function applyRoute() {
+    const hash = (location.hash || "").replace(/^#/, "");
+    const valid = ["today", "calendar", "golden", "habits", "journal"].indexOf(hash) !== -1;
+    const routeAttr = document.body.getAttribute("data-route") || "";
+    document.body.setAttribute("data-route", valid ? hash : "");
+    if (routeAttr !== (valid ? hash : "")) {
+      if (hash === "today") renderToday();
+      if (hash === "calendar") renderCalendar();
+      if (hash === "golden") renderGolden();
+      if (hash === "habits") renderHabits();
+      if (hash === "journal") renderJournal();
+    }
+  }
+  window.addEventListener("hashchange", applyRoute);
+  document.addEventListener("DOMContentLoaded", () => {
+    applyRoute();
+    renderToday();
+    renderCalendar();
+    renderGolden();
+    renderHabits();
+    renderJournal();
+  });
+})();
+</script>
+</body>
+</html>

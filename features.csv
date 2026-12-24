@@ -1,0 +1,41 @@
+id,area,feature,original_evidence,replica_status,gap,priority,notes
+F001,Brand,Product name/brand is clean-room (Samaya Life Planner),Original is Timing Life Planner / Spark Timing Inc,unknown,P0 - must not copy brand/copy/assets,P0,Legal/clean-room requirement
+F002,Landing,Hero offer ($69 holiday was $99; one-time all-2027; no renew; all sales final),Landing hero + sticky CTA,unknown,Verify pricing/copy parity with own wording,P0,No real payment without approval
+F003,Landing,3D sky explorer demo (today sky / day I was born; drag/tap planet),Landing interactive block,unknown,Confirm 3D/demo exists,P1,Heavy feature
+F004,Landing,Goal -> golden days demo (love/career/money/growth; days marked with why),Landing "Pick a goal" section,unknown,Confirm demo + real feature,P0,Core value prop
+F005,Landing,Align my day demo (brain dump -> timed tasks),Landing section,unknown,Confirm demo + real feature,P0,Core value prop
+F006,Landing,Body/Moon demo (cycle/water/sleep/mood; pour a glass),Landing section,unknown,Confirm tracker + privacy gating,P1,Privacy-sensitive
+F007,Landing,2027 energy curve (career/love/money/growth; eclipses/retrogrades marked),Landing section,unknown,Confirm chart/logic,P1,
+F008,Landing,Void Moon next/2027 + user time zone,Landing section,unknown,Confirm data completeness,P0,Accuracy risk
+F009,Landing,Six looks/theme switcher preview,Landing section,unknown,Confirm 6 themes,P1,
+F010,Landing,Comparison vs 3 subscriptions + pricing math,Landing section,unknown,Verify factual comparison with own copy,P1,
+F011,Landing,FAQ (subscription/no; beginner; unknown birth time; devices; privacy),Landing FAQ,unknown,Verify answers match behavior,P1,
+F012,Landing,Gift/lead magnet (3 questions -> 6 dates from real sky) + email opt-in,Landing gift flow,route exists (#/gift),Flow/content/calculation parity unverified,P1,No unsolicited sends
+F013,Auth,Sign-in + one account sync across phone/tablet/laptop,Landing sign-in link; copy says one account sync,unknown,Auth/sync not verified,P0,May need backend; document
+F014,Onboarding,Birthday capture; birth time optional (12:00 noon fallback + warning),Landing FAQ + flow,route exists (#/onboarding #/app/birth),Field/validation/fallback parity unverified,P0,
+F015,Onboarding,Birthplace/city for planet hours; time zones/DST handled,Landing trust section,unknown,Not verified,P0,
+F016,Chart,Living birth chart with today's planets moving across it,What's inside,route exists (#/app/today #/app/reveal),Calculation/render parity unverified,P0,Needs ephemeris engine
+F017,Chart,3D universe travel through 2027 on chart,What's inside / demo,route exists (#/app/mitra #/app/reveal),Implementation parity unverified,P1,
+F018,Planning,Golden days for each goal across 2027 with reasons,Landing + What's inside,unknown,Feature/logic not confirmed,P0,
+F019,Planning,Align my day: brain dump -> tasks placed into right hours (chart+24 planet hours+void Moon),What's inside + demo,route exists (#/app/align),Logic parity unverified,P0,
+F020,Calendar,Week and month calendar with golden days and void Moons built in,What's inside,route exists (#/app/calendar #/app/day/${date}),Overlay/completeness unverified,P0,
+F021,Calendar,Void Moon calendar: every void of course Moon of 2027 to the minute,What's inside + trust,unknown,Data completeness/accuracy unverified,P0,
+F022,Year,My Year: career/love/money/growth month by month + peaks/slow months,What's inside,unknown,Not confirmed,P1,
+F023,Year,Eclipses and Mercury retrogrades marked,Landing/demo,unknown,Not confirmed,P1,
+F024,Habits,Habits and goals tick off daily + streaks,What's inside,unknown,Not confirmed in routes,P1,
+F025,Journal,Moon journal write + see own pattern with Moon,What's inside,route exists (#/app/journal),Pattern view unverified,P1,
+F026,Body,Mood/sleep/water/cycle tracking side-by-side with Moon,What's inside + demo,unknown,Not confirmed,P1,
+F027,Privacy,Trackers off until user says yes; encrypted before storage; never sold/ads; download/delete,FAQ/privacy copy,unknown,Must not claim unless implemented,P0,
+F028,Rituals,6 starter ritual templates editable/deletable/swappable,What's inside,unknown,Not confirmed,P2,
+F029,Tarot,Tarot card on demand,What's inside,unknown,Not confirmed,P2,
+F030,People,My people: compare charts and find evenings that suit both,What's inside,route exists (#/app/people #/app/people/${i}),Comparison logic unverified,P1,
+F031,Themes,6 looks switchable anytime all included,Landing,unknown,Not confirmed,P1,
+F032,Commerce,Checkout for planner ($69 holiday) via Stripe; one-time,Route links /lifeos/?buy=planner,route exists (#/checkout #/pricing),Payment flow not verified; no live pay,P0,Approval required for any real payment/publish
+F033,Commerce,Upsell 2027 Life Strategy report $39.99->$10 (bundle $79),Landing,unknown,Not confirmed,P1,
+F034,Content,Plain-language reasons for suggestions; beginner-friendly,FAQ/copy,unknown,Copy/UX parity unverified,P1,Clean-room copy
+F035,Localization,Planner in Spanish; emails in English; ?lang= handling,Landing note + script,unknown,Not confirmed,P2,
+F036,Legal,Terms/Privacy/Contact + entertainment-only disclaimer + copyright,Footer,unknown,Pages/links not confirmed,P1,Own legal copy needed
+F037,Platform,Works on phone/tablet/laptop; add to home screen; browser-based,FAQ,unknown,Responsive/PWA unverified,P1,
+F038,Data,Download or delete everything yourself,FAQ,unknown,Not confirmed,P1,
+F039,Data source,NASA JPL DE440 for 2027 planet positions; Swiss Ephemeris for birth chart,Trust section,unknown,Engine/source not verified in replica,P0,Use compatible free/open source; cite factually
+F040,Data source,Every void-of-course Moon of 2027 to the minute; planet hours for user's city,Trust section,unknown,Data not verified,P0,
