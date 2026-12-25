@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samaya Life Planner — Plan your year by rhythm, not by pressure</title>
 <meta name="description" content="Samaya Life Planner is a calm, chart-aware planner for the year ahead: daily timing, quiet-sky windows, habits, and reflections in one private place.">
+<meta name="theme-color" content="#f6f2ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Samaya">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
   :root {
     --paper: #f6f2ea;
@@ -21,6 +27,124 @@
     --shadow: 0 14px 36px rgba(32, 42, 50, 0.08);
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --serif: ui-serif, Georgia, "Times New Roman", serif;
+    --topbar: rgba(246, 242, 234, 0.92);
+    --on-clay: #ffffff;
+    --on-clay-soft: rgba(255, 255, 255, 0.82);
+    --option-hover: #f5efe4;
+    --good-bg: #f2f7f2;
+    --good-border: rgba(93, 125, 104, 0.45);
+    --today-ring: rgba(184, 98, 70, 0.18);
+    --today-dot: #ffffff;
+    --golden-bg: #fbf4ee;
+    --golden-border: rgba(184, 98, 70, 0.45);
+    --invalid-bg: #fdf1ef;
+    --orb: linear-gradient(160deg, #e8efe8, #f5eee2);
+    --panel: #202a32;
+    --panel-ink: #f7f3ec;
+    --panel-soft: #c9d1d4;
+    --panel-accent: #e4a58d;
+    --panel-check: #a9cbb4;
+    --panel-card: rgba(255, 255, 255, 0.07);
+    --panel-card-border: rgba(255, 255, 255, 0.16);
+  }
+
+  html[data-theme="sage"] {
+    --paper: #eef1ec;
+    --paper-deep: #e1e8de;
+    --ink: #22312b;
+    --ink-soft: #51615a;
+    --clay: #4f7a5b;
+    --clay-dark: #3c5f45;
+    --error: #9c2b1f;
+    --sage: #5d7d68;
+    --line: #cdd6c9;
+    --card: #fbfcfa;
+    --shadow: 0 14px 36px rgba(34, 49, 43, 0.08);
+    --topbar: rgba(238, 241, 236, 0.92);
+    --on-clay: #ffffff;
+    --on-clay-soft: rgba(255, 255, 255, 0.82);
+    --option-hover: #e6ece3;
+    --good-bg: #eef4ea;
+    --good-border: rgba(79, 122, 91, 0.45);
+    --today-ring: rgba(79, 122, 91, 0.2);
+    --today-dot: #ffffff;
+    --golden-bg: #eef4ea;
+    --golden-border: rgba(79, 122, 91, 0.45);
+    --invalid-bg: #f8eceb;
+    --orb: linear-gradient(160deg, #e6efe4, #eef3ea);
+    --panel: #22312b;
+    --panel-ink: #f2f6f1;
+    --panel-soft: #c7d2c9;
+    --panel-accent: #a9cbb4;
+    --panel-check: #a9cbb4;
+    --panel-card: rgba(255, 255, 255, 0.07);
+    --panel-card-border: rgba(255, 255, 255, 0.16);
+  }
+
+  html[data-theme="midnight"] {
+    --paper: #0e1626;
+    --paper-deep: #182135;
+    --ink: #e8edf6;
+    --ink-soft: #93a3ba;
+    --clay: #e08a6b;
+    --clay-dark: #f0a88a;
+    --error: #ff8f88;
+    --sage: #7fb28a;
+    --line: #28344d;
+    --card: #182135;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    --topbar: rgba(14, 22, 38, 0.9);
+    --on-clay: #16203a;
+    --on-clay-soft: rgba(22, 32, 58, 0.75);
+    --option-hover: #202c47;
+    --good-bg: #143228;
+    --good-border: rgba(127, 178, 138, 0.5);
+    --today-ring: rgba(224, 138, 107, 0.35);
+    --today-dot: #0e1626;
+    --golden-bg: #241d1a;
+    --golden-border: rgba(224, 138, 107, 0.5);
+    --invalid-bg: #3a2320;
+    --orb: linear-gradient(160deg, #1a2438, #20293c);
+    --panel: #101a2b;
+    --panel-ink: #eaf0f9;
+    --panel-soft: #93a3ba;
+    --panel-accent: #f0a88a;
+    --panel-check: #8fc79f;
+    --panel-card: rgba(255, 255, 255, 0.06);
+    --panel-card-border: rgba(255, 255, 255, 0.14);
+  }
+
+  html[data-theme="ember"] {
+    --paper: #1a1410;
+    --paper-deep: #261d17;
+    --ink: #f1e7dc;
+    --ink-soft: #b09e8f;
+    --clay: #d98a63;
+    --clay-dark: #ecab86;
+    --error: #ff8f88;
+    --sage: #94a488;
+    --line: #382a20;
+    --card: #261d17;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --topbar: rgba(26, 20, 16, 0.9);
+    --on-clay: #1a1410;
+    --on-clay-soft: rgba(26, 20, 16, 0.75);
+    --option-hover: #2e231b;
+    --good-bg: #1f2a1c;
+    --good-border: rgba(148, 164, 136, 0.5);
+    --today-ring: rgba(217, 138, 99, 0.35);
+    --today-dot: #1a1410;
+    --golden-bg: #2a201a;
+    --golden-border: rgba(217, 138, 99, 0.5);
+    --invalid-bg: #3a231f;
+    --orb: linear-gradient(160deg, #241a14, #2c2018);
+    --panel: #15100c;
+    --panel-ink: #f4e9dd;
+    --panel-soft: #b09e8f;
+    --panel-accent: #ecab86;
+    --panel-check: #a7b58f;
+    --panel-card: rgba(255, 255, 255, 0.05);
+    --panel-card-border: rgba(255, 255, 255, 0.13);
   }
 
   * { box-sizing: border-box; }
@@ -39,14 +163,14 @@
   .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
   .skip {
     position: absolute; left: -9999px; top: 0;
-    background: var(--ink); color: #fff; padding: 10px 14px;
+    background: var(--ink); color: var(--paper); padding: 10px 14px;
   }
   .skip:focus { left: 12px; top: 12px; z-index: 10; }
 
   /* Header */
   .topbar {
     border-bottom: 1px solid var(--line);
-    background: rgba(246, 242, 234, 0.92);
+    background: var(--topbar);
     position: sticky; top: 0; z-index: 5;
     backdrop-filter: blur(8px);
   }
@@ -81,7 +205,7 @@
     transition: transform 0.15s ease, background 0.15s ease;
   }
   .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--clay); color: #fff; }
+  .btn-primary { background: var(--clay); color: var(--on-clay); }
   .btn-primary:hover { background: var(--clay-dark); }
   .btn-quiet { background: transparent; border-color: var(--line); color: var(--ink); }
   .btn-quiet:hover { background: var(--paper-deep); }
@@ -123,7 +247,7 @@
   .skybar { display: flex; gap: 8px; margin-bottom: 18px; }
   .orb {
     flex: 1; height: 74px; border-radius: 12px; position: relative;
-    background: linear-gradient(160deg, #e8efe8, #f5eee2);
+    background: var(--orb);
     border: 1px solid var(--line);
   }
   .orb::after {
@@ -140,7 +264,7 @@
   }
   .slot time { font-weight: 700; min-width: 62px; font-variant-numeric: tabular-nums; }
   .slot span { color: var(--ink-soft); }
-  .slot.good { border-color: rgba(93, 125, 104, 0.45); background: #f2f7f2; }
+  .slot.good { border-color: var(--good-border); background: var(--good-bg); }
   .slot.quiet { border-style: dashed; color: var(--ink-soft); }
   .preview-foot {
     margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
@@ -174,23 +298,23 @@
   .price-wrap {
     display: grid; grid-template-columns: 1fr 0.9fr;
     gap: 32px; align-items: center;
-    background: var(--ink); color: #f7f3ec;
+    background: var(--panel); color: var(--panel-ink);
     border-radius: 26px; padding: 42px;
   }
-  .price-wrap h2 { color: #fff; }
-  .price-wrap .section-head p { color: #c9d1d4; }
+  .price-wrap h2 { color: var(--panel-ink); }
+  .price-wrap .section-head p { color: var(--panel-soft); }
   .price-box {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--panel-card);
+    border: 1px solid var(--panel-card-border);
     border-radius: 18px; padding: 26px;
   }
-  .price-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: #c9d1d4; }
+  .price-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--panel-soft); }
   .price { font-family: var(--serif); font-size: 3.1rem; line-height: 1.1; margin: 8px 0 4px; }
-  .price small { font-family: var(--sans); font-size: 0.9rem; color: #c9d1d4; font-weight: 400; }
+  .price small { font-family: var(--sans); font-size: 0.9rem; color: var(--panel-soft); font-weight: 400; }
   .price-list { list-style: none; padding: 0; margin: 18px 0 22px; font-size: 0.92rem; }
-  .price-list li { padding: 6px 0 6px 22px; position: relative; color: #e6e9e7; }
-  .price-list li::before { content: "✓"; position: absolute; left: 0; color: #a9cbb4; font-weight: 700; }
-  .price-note { font-size: 0.82rem; color: #b9c3c6; margin-top: 14px; }
+  .price-list li { padding: 6px 0 6px 22px; position: relative; color: var(--panel-ink); }
+  .price-list li::before { content: "✓"; position: absolute; left: 0; color: var(--panel-check); font-weight: 700; }
+  .price-note { font-size: 0.82rem; color: var(--panel-soft); margin-top: 14px; }
 
   /* FAQ */
   .faq { max-width: 760px; margin: 0 auto; }
@@ -241,11 +365,11 @@
     font: inherit; color: var(--ink); cursor: pointer;
     transition: background 0.15s ease, border-color 0.15s ease;
   }
-  .option:hover { background: #f5efe4; }
-  .option.selected { background: var(--clay); border-color: var(--clay-dark); color: #fff; }
+  .option:hover { background: var(--option-hover); }
+  .option.selected { background: var(--clay); border-color: var(--clay-dark); color: var(--on-clay); }
   .option .opt-title { display: block; font-weight: 700; margin-bottom: 4px; }
   .option .opt-desc { display: block; font-size: 0.88rem; color: var(--ink-soft); }
-  .option.selected .opt-desc { color: rgba(255, 255, 255, 0.82); }
+  .option.selected .opt-desc { color: var(--on-clay-soft); }
   .onboard-actions {
     display: flex; justify-content: space-between; gap: 12px;
     margin-top: 22px;
@@ -264,7 +388,7 @@
     width: 100%; border: 1px solid var(--line); border-radius: 10px;
     padding: 12px 14px; font: inherit; background: var(--paper-deep); color: var(--ink);
   }
-  .bp-input.invalid { border-color: var(--error); background: #fdf1ef; }
+  .bp-input.invalid { border-color: var(--error); background: var(--invalid-bg); }
   .bp-input:disabled { opacity: 0.55; cursor: not-allowed; }
   .bp-error { display: none; margin: 0; color: var(--error); font-size: 0.82rem; }
   .bp-error.show { display: block; }
@@ -298,12 +422,18 @@
   body[data-route="calendar"] .home-section,
   body[data-route="golden"] .home-section,
   body[data-route="habits"] .home-section,
-  body[data-route="journal"] .home-section { display: none; }
+  body[data-route="journal"] .home-section,
+  body[data-route="rituals"] .home-section,
+  body[data-route="tarot"] .home-section,
+  body[data-route="people"] .home-section { display: none; }
   body[data-route="today"] #route-today { display: block; }
   body[data-route="calendar"] #route-calendar { display: block; }
   body[data-route="golden"] #route-golden { display: block; }
   body[data-route="habits"] #route-habits { display: block; }
   body[data-route="journal"] #route-journal { display: block; }
+  body[data-route="rituals"] #route-rituals { display: block; }
+  body[data-route="tarot"] #route-tarot { display: block; }
+  body[data-route="people"] #route-people { display: block; }
 
   .route-card {
     background: var(--card); border: 1px solid var(--line);
@@ -350,14 +480,14 @@
     cursor: pointer; font: inherit; color: var(--ink);
   }
   .cal-day.blank { border: 0; background: transparent; cursor: default; }
-  .cal-day.selected { background: var(--clay); border-color: var(--clay-dark); color: #fff; }
-  .cal-day.today { border-color: var(--clay); box-shadow: inset 0 0 0 2px rgba(184, 98, 70, 0.18); }
+  .cal-day.selected { background: var(--clay); border-color: var(--clay-dark); color: var(--on-clay); }
+  .cal-day.today { border-color: var(--clay); box-shadow: inset 0 0 0 2px var(--today-ring); }
   .cal-day.has-events::after {
     content: ""; position: absolute; width: 6px; height: 6px;
     border-radius: 50%; background: var(--sage);
     bottom: 6px; left: 50%; transform: translateX(-50%);
   }
-  .cal-day.selected.has-events::after { background: #fff; }
+  .cal-day.selected.has-events::after { background: var(--today-dot); }
   .cal-selected { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
   .cal-selected h3 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 4px; }
 
@@ -372,14 +502,14 @@
     border: 1px solid var(--line); border-radius: 14px;
     background: var(--card); padding: 12px;
   }
-  .golden-day.is-golden { border-color: rgba(184, 98, 70, 0.45); background: #fbf4ee; }
+  .golden-day.is-golden { border-color: var(--golden-border); background: var(--golden-bg); }
   .golden-day-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .golden-day-num { font-weight: 700; font-size: 1.05rem; }
   .golden-day-name { font-size: 0.84rem; color: var(--ink-soft); }
   .golden-badge {
     display: none; font-size: 0.7rem; font-weight: 700;
     letter-spacing: 0.05em; text-transform: uppercase;
-    color: var(--clay-dark); background: rgba(184, 98, 70, 0.12);
+    color: var(--clay-dark); background: var(--golden-bg);
     border-radius: 999px; padding: 3px 8px;
   }
   .golden-day.is-golden .golden-badge { display: inline-block; }
@@ -392,6 +522,67 @@
   .golden-saved { margin: 16px 0 0; color: var(--ink-soft); font-size: 0.9rem; }
   .golden-day-desc { font-size: 0.86rem; color: var(--ink-soft); margin: 0; }
   .golden-day-weekday { font-size: 0.84rem; color: var(--ink-soft); }
+  .cal-day.is-golden { border-color: var(--golden-border); background: var(--golden-bg); }
+  .cal-day.is-golden::before {
+    content: "✦"; position: absolute; top: 2px; right: 5px;
+    font-size: 0.72rem; color: var(--clay-dark);
+  }
+  .cal-day.selected.is-golden { background: var(--clay); color: var(--on-clay); }
+  .cal-day.selected.is-golden::before { color: var(--on-clay); }
+  .cal-golden-line, .today-golden-line {
+    font-size: 0.88rem; font-weight: 650; color: var(--clay-dark); margin: 10px 0 0;
+  }
+  .today-golden-line a, .cal-golden-line a { color: inherit; }
+  .golden-formula {
+    font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 18px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-deep);
+  }
+  .golden-formula summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+  .golden-formula p, .golden-formula ol { margin: 10px 0 0; }
+  .golden-formula li { margin: 4px 0; }
+  .golden-panel { display: grid; gap: 16px; }
+  .golden-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .golden-box {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--paper-deep);
+    padding: 14px 16px;
+  }
+  .golden-box.is-golden { border-color: var(--golden-border); background: var(--golden-bg); }
+  .golden-box h3 { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 8px; }
+  .golden-result-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .golden-score { font-size: 1.7rem; font-weight: 750; color: var(--clay-dark); }
+  .golden-score small { font-size: 0.8rem; font-weight: 500; color: var(--ink-soft); }
+  .golden-label {
+    font-size: 0.78rem; font-weight: 750; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--golden-border); background: var(--card); color: var(--ink);
+  }
+  .golden-box.is-golden .golden-label { background: var(--clay); border-color: var(--clay-dark); color: var(--on-clay); }
+  .golden-breakdown { margin: 10px 0 0; padding: 0; list-style: none; font-size: 0.88rem; }
+  .golden-breakdown li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .golden-breakdown li:last-child { border-bottom: 0; }
+  .golden-breakdown strong { font-variant-numeric: tabular-nums; }
+  .golden-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  .golden-controls .people-field { flex: 1; min-width: 170px; }
+  .golden-source {
+    font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 14px;
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  }
+  .golden-profile-prompt {
+    border: 1px solid var(--golden-border); background: var(--golden-bg);
+    border-radius: 12px; padding: 16px; margin-bottom: 18px;
+  }
+  .golden-profile-prompt h3 { font-family: var(--serif); margin: 0 0 6px; }
+  .golden-profile-prompt p { margin: 0 0 12px; font-size: 0.92rem; }
+  .golden-error { display: none; color: var(--error); font-size: 0.85rem; margin: 6px 0 0; }
+  .golden-error.show { display: block; }
+  .golden-upcoming { margin: 18px 0 0; }
+  .golden-upcoming h3 { font-family: var(--serif); font-size: 1.12rem; margin: 0 0 10px; }
+  .golden-up-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .golden-up-item {
+    border: 1px solid var(--golden-border); background: var(--golden-bg); border-radius: 999px;
+    padding: 6px 12px; font-size: 0.84rem; font-weight: 650;
+  }
+  .golden-list-wrap { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .golden-list-wrap h3 { font-family: var(--serif); font-size: 1.12rem; margin: 0 0 10px; }
 
   /* Habits */
   .habit-form { display: flex; gap: 10px; margin: 14px 0; }
@@ -439,6 +630,218 @@
   .journal-date { font-weight: 700; }
   .journal-entry p { margin: 0; color: var(--ink-soft); }
 
+  /* Theme picker */
+  .theme-picker { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .theme-picker select {
+    font: inherit; font-size: 0.88rem; color: var(--ink);
+    background: var(--paper-deep); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 10px; cursor: pointer;
+  }
+  .theme-picker .tp-label { font-size: 0.82rem; font-weight: 650; color: var(--ink-soft); }
+  .theme-swatches { display: flex; gap: 8px; align-items: center; }
+  .theme-swatch {
+    width: 30px; height: 30px; border-radius: 8px; border: 2px solid var(--line);
+    cursor: pointer; padding: 0; position: relative; flex: none;
+  }
+  .theme-swatch[aria-pressed="true"] { border-color: var(--clay); outline: 2px solid var(--clay); outline-offset: 1px; }
+  .theme-swatch svg { position: absolute; inset: 0; }
+
+  /* Rituals */
+  .rituals-card { max-width: 900px; }
+  .rituals-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 14px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .rituals-date { font-weight: 700; font-size: 1rem; }
+  .rituals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ritual-seq {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--paper-deep); padding: 20px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .ritual-seq-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .ritual-seq-title { font-family: var(--serif); font-size: 1.25rem; margin: 0; }
+  .ritual-seq-count { font-size: 0.86rem; color: var(--ink-soft); font-weight: 650; white-space: nowrap; }
+  .ritual-progress {
+    height: 8px; border-radius: 999px; background: var(--line); overflow: hidden;
+  }
+  .ritual-progress span { display: block; height: 100%; background: var(--clay); transition: width 0.25s ease; }
+  .ritual-seq.complete .ritual-progress span { background: var(--sage); }
+  .ritual-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ritual-step {
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card); padding: 11px 13px;
+  }
+  .ritual-step input[type="checkbox"] { width: 19px; height: 19px; flex: none; }
+  .ritual-step-label { flex: 1; min-width: 0; }
+  .rs-title { display: block; font-weight: 600; }
+  .rs-note { display: block; font-size: 0.82rem; color: var(--ink-soft); margin-top: 2px; }
+  .ritual-step.is-done { background: var(--good-bg); border-color: var(--good-border); }
+  .ritual-step.is-done .rs-title { text-decoration: line-through; color: var(--ink-soft); }
+  .ritual-done-badge {
+    align-self: flex-start; display: none; font-size: 0.82rem; font-weight: 700;
+    color: var(--sage); background: var(--good-bg); border: 1px solid var(--good-border);
+    border-radius: 999px; padding: 5px 12px;
+  }
+  .ritual-seq.complete .ritual-done-badge { display: inline-block; }
+  .ritual-custom { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+  .ritual-custom-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ritual-custom input[type="text"] {
+    flex: 1; min-width: 180px; border: 1px solid var(--line); border-radius: 10px;
+    padding: 11px 13px; font: inherit; background: var(--paper-deep); color: var(--ink);
+  }
+  .ritual-custom select {
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 10px;
+    font: inherit; background: var(--paper-deep); color: var(--ink);
+  }
+  .ritual-custom.is-error input[type="text"] { border-color: var(--error); background: var(--invalid-bg); }
+  .ritual-custom-error { display: none; color: var(--error); font-size: 0.84rem; margin: 0; }
+  .ritual-custom.is-error .ritual-custom-error { display: block; }
+
+  /* Tarot */
+  .tarot-card { max-width: 960px; }
+  .tarot-intro {
+    font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 16px;
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-deep);
+  }
+  .tarot-controls { display: grid; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .tarot-intention-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tarot-intention-row label { font-weight: 650; }
+  .tarot-intention-row input[type="text"] {
+    flex: 1; min-width: 200px; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; font: inherit; background: var(--paper-deep); color: var(--ink);
+  }
+  .tarot-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tarot-status { margin: 16px 0 0; font-weight: 600; color: var(--ink-soft); min-height: 1.3em; }
+  .tarot-reading { margin-top: 18px; }
+  .tarot-reading-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tarot-reading-head h3 { font-family: var(--serif); font-size: 1.2rem; margin: 0; }
+  .tarot-reading-meta { font-size: 0.85rem; color: var(--ink-soft); }
+  .tarot-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .tarot-slot { width: 210px; max-width: 100%; display: grid; gap: 8px; }
+  .tarot-position { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-soft); text-align: center; }
+  .tarot-flip {
+    display: block; width: 100%; height: 300px; padding: 0; border: 0;
+    background: transparent; perspective: 900px; cursor: pointer; text-align: left;
+  }
+  .tarot-flip-inner {
+    position: relative; display: block; width: 100%; height: 100%;
+    transform-style: preserve-3d; transition: transform 0.5s ease;
+  }
+  .tarot-flip.is-revealed .tarot-flip-inner { transform: rotateY(180deg); }
+  .tarot-face, .tarot-back {
+    position: absolute; inset: 0; border-radius: 14px; padding: 16px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .tarot-back {
+    background: var(--panel); color: var(--panel-ink); border-color: var(--panel-card-border);
+    align-items: center; justify-content: center; gap: 12px; text-align: center;
+  }
+  .tarot-back svg { width: 64px; height: 64px; color: var(--panel-accent); }
+  .tarot-back span { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--panel-soft); }
+  .tarot-face {
+    background: var(--card); color: var(--ink);
+    transform: rotateY(180deg); gap: 8px;
+  }
+  .tarot-face.is-reversed .tarot-ornament { transform: rotate(180deg); }
+  .tarot-face-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tarot-face-num { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .tarot-orient {
+    font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: var(--good-bg); border: 1px solid var(--good-border); color: var(--ink); white-space: nowrap;
+  }
+  .tarot-face.is-reversed .tarot-orient {
+    background: var(--golden-bg); border-color: var(--golden-border);
+  }
+  .tarot-ornament { display: flex; flex: 1; align-items: center; justify-content: center; color: var(--clay); }
+  .tarot-ornament svg { width: 66px; height: 66px; }
+  .tarot-face-title { font-family: var(--serif); font-size: 1.08rem; font-weight: 700; margin: 0; }
+  .tarot-face-keys { font-size: 0.8rem; color: var(--ink-soft); margin: 4px 0 0; line-height: 1.45; }
+  .tarot-save-row { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tarot-history { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .tarot-history-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tarot-history-head h3 { font-family: var(--serif); font-size: 1.2rem; margin: 0; }
+  .tarot-history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .tarot-history-item {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--paper-deep);
+    padding: 14px; display: grid; gap: 8px;
+  }
+  .tarot-hi-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .tarot-hi-title { font-weight: 700; }
+  .tarot-hi-meta { font-size: 0.84rem; color: var(--ink-soft); }
+  .tarot-hi-intention { font-style: italic; font-size: 0.9rem; margin: 0; }
+  .tarot-hi-cards { margin: 0; padding-left: 18px; font-size: 0.88rem; color: var(--ink-soft); }
+  .tarot-hi-cards li { margin: 2px 0; }
+
+  /* People */
+  .people-card { max-width: 960px; }
+  .people-privacy {
+    font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 16px;
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-deep);
+  }
+  .people-form { display: grid; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .people-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .people-field { display: grid; gap: 5px; }
+  .people-field label { font-weight: 650; font-size: 0.9rem; }
+  .people-field input, .people-field select, .people-field textarea {
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    font: inherit; background: var(--paper-deep); color: var(--ink); width: 100%;
+  }
+  .people-field textarea { min-height: 68px; resize: vertical; }
+  .people-field.is-error input, .people-field.is-error select {
+    border-color: var(--error); background: var(--invalid-bg);
+  }
+  .people-field-error { display: none; font-size: 0.82rem; color: var(--error); }
+  .people-field.is-error .people-field-error { display: block; }
+  .people-form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  #people-form-error { display: none; color: var(--error); font-size: 0.86rem; margin: 0; }
+  #people-form-error.show { display: block; }
+  .people-birthdays { margin: 18px 0 0; }
+  .people-birthdays h3, .people-list-head h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 10px; }
+  .people-bday-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .people-bday {
+    font-size: 0.86rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    background: var(--golden-bg); border: 1px solid var(--golden-border); color: var(--ink);
+  }
+  .people-toolbar {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: end;
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  .people-toolbar .people-field { flex: 1; min-width: 150px; }
+  .people-count { font-size: 0.86rem; color: var(--ink-soft); margin: 12px 0 0; }
+  .people-undo {
+    display: none; align-items: center; gap: 10px; margin: 12px 0 0;
+    padding: 10px 12px; border-radius: 10px; background: var(--good-bg);
+    border: 1px solid var(--good-border); font-size: 0.88rem;
+  }
+  .people-undo.show { display: flex; }
+  .people-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+  .person-item {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--paper-deep);
+    padding: 14px 16px; display: grid; gap: 8px;
+  }
+  .person-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .person-name { font-weight: 700; font-size: 1.04rem; margin: 0; }
+  .person-cat {
+    display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 3px 9px;
+    border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+    color: var(--ink-soft); margin-left: 8px; vertical-align: middle;
+  }
+  .person-meta { font-size: 0.86rem; color: var(--ink-soft); display: flex; gap: 12px; flex-wrap: wrap; }
+  .person-notes { margin: 0; font-size: 0.9rem; }
+  .people-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .people-badge {
+    font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink-soft);
+  }
+  .people-badge.overdue { background: var(--invalid-bg); border-color: var(--error); color: var(--error); }
+  .people-badge.due { background: var(--golden-bg); border-color: var(--golden-border); color: var(--ink); }
+  .people-badge.upcoming { background: var(--good-bg); border-color: var(--good-border); color: var(--ink); }
+  .person-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
   :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
 
   @media (max-width: 860px) {
@@ -447,6 +850,8 @@
     .preview { transform: none; }
     .grid { grid-template-columns: repeat(2, 1fr); }
     .golden-list { grid-template-columns: repeat(2, 1fr); }
+    .rituals-grid { grid-template-columns: 1fr; }
+    .people-form-grid, .golden-grid { grid-template-columns: 1fr; }
     .nav a:not(.btn) { display: none; }
   }
   @media (max-width: 560px) {
@@ -458,6 +863,15 @@
     section { padding: 56px 0; }
   }
 </style>
+<script>
+(function () {
+  "use strict";
+  var t;
+  try { t = window.localStorage.getItem("samaya.theme.v1"); } catch (e) { t = null; }
+  if (!/^(parchment|sage|midnight|ember)$/.test(t || "")) t = "parchment";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -472,9 +886,26 @@
       <a href="#golden">Golden</a>
       <a href="#habits">Habits</a>
       <a href="#journal">Journal</a>
+      <a href="#rituals">Rituals</a>
+      <a href="#tarot">Tarot</a>
+      <a href="#people">People</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">Questions</a>
       <a class="btn btn-primary btn-sm" href="#join">Get early access</a>
+      <span class="theme-swatches" role="group" aria-label="Theme">
+        <button class="theme-swatch" type="button" data-theme="parchment" aria-label="Parchment theme (light)" aria-pressed="true">
+          <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#f6f2ea"/><circle cx="11" cy="12" r="4" fill="#b86246"/><circle cx="20" cy="19" r="4" fill="#202a32"/></svg>
+        </button>
+        <button class="theme-swatch" type="button" data-theme="sage" aria-label="Sage theme (light green)" aria-pressed="false">
+          <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#eef1ec"/><circle cx="11" cy="12" r="4" fill="#4f7a5b"/><circle cx="20" cy="19" r="4" fill="#22312b"/></svg>
+        </button>
+        <button class="theme-swatch" type="button" data-theme="midnight" aria-label="Midnight theme (dark navy)" aria-pressed="false">
+          <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0e1626"/><circle cx="11" cy="12" r="4" fill="#e08a6b"/><circle cx="20" cy="19" r="4" fill="#e8edf6"/></svg>
+        </button>
+        <button class="theme-swatch" type="button" data-theme="ember" aria-label="Ember theme (dark warm)" aria-pressed="false">
+          <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#1a1410"/><circle cx="11" cy="12" r="4" fill="#d98a63"/><circle cx="20" cy="19" r="4" fill="#f1e7dc"/></svg>
+        </button>
+      </span>
     </nav>
   </div>
 </header>
@@ -692,12 +1123,12 @@
         <span class="eyebrow" style="color:#e4a58d;">Pricing teaser</span>
         <h2>One year. One clear price.</h2>
         <p>A single pass covers the full 2027 calendar, every feature, and all visual themes. No renewal date hiding in the fine print.</p>
-        <p style="color:#c9d1d4;">Early access opens soon; final pricing will be announced before launch.</p>
+        <p style="color:var(--panel-soft);">Early access opens soon; final pricing will be announced before launch.</p>
       </div>
       <div class="price-box">
         <div class="price-label">Founding year pass</div>
         <div class="price">$59 <small>/ one year</small></div>
-        <div style="color:#c9d1d4; font-size:0.9rem;">Illustrative launch price, subject to change</div>
+        <div style="color:var(--panel-soft); font-size:0.9rem;">Illustrative launch price, subject to change</div>
         <ul class="price-list">
           <li>Every day of 2027</li>
           <li>Chart, calendar, and day alignment</li>
@@ -765,6 +1196,7 @@
           <span class="route-date" id="today-date"></span>
           <a class="btn btn-quiet btn-sm" href="#calendar">Open calendar</a>
         </div>
+        <p id="today-golden-line" class="today-golden-line"></p>
         <form id="task-form" class="field-row" aria-label="Add a task for today">
           <input id="task-title" name="task-title" type="text" required maxlength="80" placeholder="What needs attention today?">
           <button type="submit" class="btn btn-primary btn-sm">Add</button>
@@ -800,6 +1232,7 @@
         </div>
         <div class="cal-selected">
           <h3 id="cal-selected-title"></h3>
+          <p id="cal-golden-line" class="cal-golden-line"></p>
           <form id="event-form" class="field-row" aria-label="Add an event for the selected day">
             <input id="event-title" name="event-title" type="text" required maxlength="80" placeholder="Add a simple event for this day">
             <button type="submit" class="btn btn-primary btn-sm">Add</button>
@@ -815,13 +1248,79 @@
     <div class="wrap">
       <div class="section-head" style="max-width:58ch;">
         <span class="eyebrow">Golden days</span>
-        <h2>The next 30 days, marked plainly</h2>
-        <p>A simple local rule highlights days worth noticing. Star a day to keep it; nothing leaves this device.</p>
+        <h2>Your own rhythm, calculated plainly</h2>
+        <p>A reflective planning heuristic based on your birth date and the calendar. It is not a prediction, and nothing leaves this device.</p>
       </div>
       <div class="route-card wide" id="golden-card">
-        <p class="golden-note" id="golden-note"></p>
-        <ul id="golden-list" class="golden-list"></ul>
-        <p class="golden-saved" id="golden-saved"></p>
+        <details class="golden-formula">
+          <summary>How the score is calculated (step by step)</summary>
+          <p>Using your birth date <strong>B</strong> and any target local date <strong>T</strong>, with whole calendar days only:</p>
+          <ol>
+            <li><strong>ageDays</strong> = calendar days from B to T.</li>
+            <li><strong>personalDay</strong> = (ageDays mod 29) + 1, a 29-day personal cycle (1 to 29).</li>
+            <li><strong>personalScore</strong> = max(0, 60 − 7 × |personalDay − 15|), up to 60 points.</li>
+            <li><strong>seasonDist</strong> = shortest circular day distance between T's month/day and B's month/day in T's year (Feb 29 becomes Feb 28 in non-leap years); <strong>seasonScore</strong> = max(0, 24 − seasonDist), up to 24 points.</li>
+            <li><strong>score</strong> = min(100, personalScore + seasonScore). <strong>Golden day</strong> at 60+, <strong>Bright</strong> 40–59, <strong>Steady</strong> 20–39, <strong>Quiet</strong> under 20.</li>
+          </ol>
+          <p>Calendar and Today markings use this exact same calculation. No randomness, no chart claims, no certainty about outcomes.</p>
+        </details>
+
+        <div id="golden-no-profile" class="golden-profile-prompt" hidden>
+          <h3>Add a birth date to see your golden days</h3>
+          <p>The calculation needs a birth date. Add it to your profile, or try a one-off date below without changing your saved profile.</p>
+          <div class="golden-controls">
+            <button class="btn btn-primary btn-sm" type="button" id="golden-go-profile">Open birth profile</button>
+            <div class="people-field">
+              <label for="golden-manual-birth">Or enter a birth date just for this calculation</label>
+              <input id="golden-manual-birth" type="date">
+            </div>
+            <button id="golden-use-manual" type="button" class="btn btn-quiet btn-sm">Use this date</button>
+          </div>
+          <p id="golden-manual-error" class="golden-error" role="alert"></p>
+        </div>
+
+        <div id="golden-content" class="golden-panel" hidden>
+          <p id="golden-source" class="golden-source"></p>
+          <div class="golden-grid">
+            <div id="golden-today-box" class="golden-box">
+              <h3>Today's result</h3>
+              <div class="golden-result-head">
+                <span id="golden-today-score" class="golden-score"></span>
+                <span id="golden-today-label" class="golden-label"></span>
+              </div>
+              <p id="golden-today-note" class="golden-day-desc"></p>
+              <ul id="golden-today-breakdown" class="golden-breakdown"></ul>
+            </div>
+            <div id="golden-picked-box" class="golden-box">
+              <h3>Calculate any date</h3>
+              <div class="golden-controls">
+                <div class="people-field">
+                  <label for="golden-date">Choose a local date</label>
+                  <input id="golden-date" type="date">
+                </div>
+                <button id="golden-calc" type="button" class="btn btn-quiet btn-sm">Calculate</button>
+              </div>
+              <div class="golden-result-head" style="margin-top:12px;">
+                <span id="golden-picked-score" class="golden-score"></span>
+                <span id="golden-picked-label" class="golden-label"></span>
+              </div>
+              <ul id="golden-picked-breakdown" class="golden-breakdown"></ul>
+            </div>
+          </div>
+
+          <div class="golden-upcoming">
+            <h3 id="golden-upcoming-title">Next 6 golden days</h3>
+            <ul id="golden-upcoming-list" class="golden-up-list"></ul>
+            <p id="golden-upcoming-empty" class="route-empty" hidden></p>
+          </div>
+
+          <div class="golden-list-wrap">
+            <h3>Next 30 days</h3>
+            <p class="golden-note" id="golden-note"></p>
+            <ul id="golden-list" class="golden-list"></ul>
+            <p class="golden-saved" id="golden-saved"></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -868,6 +1367,179 @@
       </div>
     </div>
   </section>
+
+  <section id="route-rituals" class="route">
+    <div class="wrap">
+      <div class="section-head" style="max-width:56ch;">
+        <span class="eyebrow">Rituals</span>
+        <h2>Morning and evening, one calm routine</h2>
+        <p>Two short sequences to bookend your day. Tick each step for today, add your own, and reset when the day turns. Everything stays on this device.</p>
+      </div>
+      <div class="route-card wide rituals-card" id="rituals-card">
+        <div class="rituals-toolbar">
+          <span class="rituals-date" id="rituals-date"></span>
+          <button id="rituals-reset" class="btn btn-quiet btn-sm" type="button" aria-label="Reset today's ritual check-offs">Reset today</button>
+        </div>
+        <div class="rituals-grid">
+          <div class="ritual-seq" id="ritual-seq-morning" aria-labelledby="ritual-morning-title">
+            <div class="ritual-seq-head">
+              <h3 class="ritual-seq-title" id="ritual-morning-title">Morning</h3>
+              <span class="ritual-seq-count" id="ritual-morning-count">0 of 0</span>
+            </div>
+            <div class="ritual-progress" role="progressbar" aria-label="Morning progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span style="width:0%"></span></div>
+            <span class="ritual-done-badge">All done today</span>
+            <ul class="ritual-steps" id="ritual-morning-steps"></ul>
+          </div>
+          <div class="ritual-seq" id="ritual-seq-evening" aria-labelledby="ritual-evening-title">
+            <div class="ritual-seq-head">
+              <h3 class="ritual-seq-title" id="ritual-evening-title">Evening</h3>
+              <span class="ritual-seq-count" id="ritual-evening-count">0 of 0</span>
+            </div>
+            <div class="ritual-progress" role="progressbar" aria-label="Evening progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span style="width:0%"></span></div>
+            <span class="ritual-done-badge">All done today</span>
+            <ul class="ritual-steps" id="ritual-evening-steps"></ul>
+          </div>
+        </div>
+        <form id="ritual-custom-form" class="ritual-custom" novalidate>
+          <div class="ritual-custom-row">
+            <input id="ritual-custom-title" type="text" maxlength="80" placeholder='Add a step, e.g. "Brew tea, two minutes still"' aria-label="New ritual step">
+            <select id="ritual-custom-period" aria-label="Which sequence">
+              <option value="morning">Morning</option>
+              <option value="evening">Evening</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Add step</button>
+          </div>
+          <p class="ritual-custom-error" id="ritual-custom-error" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-tarot" class="route">
+    <div class="wrap">
+      <div class="section-head" style="max-width:56ch;">
+        <span class="eyebrow">Tarot</span>
+        <h2>A quiet card for reflection</h2>
+        <p>Draw a card for the day or a three-card spread. Turn each card to reveal its wording and use it as a prompt for thought, not a prediction.</p>
+      </div>
+      <div class="route-card wide tarot-card" id="tarot-card">
+        <p class="tarot-intro">For reflection and entertainment only. Cards offer language for your own ideas; they make no medical, legal, or financial claims and do not foretell outcomes.</p>
+        <div class="tarot-controls">
+          <div class="tarot-intention-row">
+            <label for="tarot-intention">Intention or question (optional)</label>
+            <input id="tarot-intention" type="text" maxlength="120" placeholder="What would you like to reflect on?">
+          </div>
+          <div class="tarot-actions">
+            <button id="tarot-daily" class="btn btn-primary btn-sm" type="button">Draw daily card</button>
+            <button id="tarot-three" class="btn btn-quiet btn-sm" type="button">Draw 3-card spread</button>
+            <button id="tarot-reveal-all" class="btn btn-quiet btn-sm" type="button">Reveal all</button>
+          </div>
+        </div>
+        <p id="tarot-status" class="tarot-status" role="status" aria-live="polite"></p>
+        <div id="tarot-current" class="tarot-reading" aria-label="Current reading"></div>
+        <div id="tarot-save-row" class="tarot-save-row" hidden>
+          <button id="tarot-save" class="btn btn-primary btn-sm" type="button">Save reading to history</button>
+          <span class="tarot-reading-meta" id="tarot-saved-note" role="status" aria-live="polite"></span>
+        </div>
+        <div class="tarot-history">
+          <div class="tarot-history-head">
+            <h3>Saved readings</h3>
+            <button id="tarot-clear" class="btn btn-quiet btn-sm" type="button">Clear history</button>
+          </div>
+          <ul id="tarot-history-list" class="tarot-history-list"></ul>
+          <p id="tarot-history-empty" class="route-empty">No saved readings yet. Draw a card and save it to keep it here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="route-people" class="route">
+    <div class="wrap">
+      <div class="section-head" style="max-width:56ch;">
+        <span class="eyebrow">People</span>
+        <h2>Keep the people who matter close</h2>
+        <p>Note who you want to stay in touch with, set a gentle cadence, and see upcoming birthdays without any social feed.</p>
+      </div>
+      <div class="route-card wide people-card" id="people-card">
+        <p class="people-privacy">Everything here stays on this device. No account, no sync, no sharing.</p>
+        <form id="people-form" class="people-form" novalidate aria-label="Add or edit a person">
+          <div class="people-field" id="pf-name">
+            <label for="person-name">Name</label>
+            <input id="person-name" type="text" maxlength="80" placeholder="e.g. Mira Kowalska" aria-describedby="pf-name-error">
+            <span class="people-field-error" id="pf-name-error">Enter a name.</span>
+          </div>
+          <div class="people-form-grid">
+            <div class="people-field" id="pf-category">
+              <label for="person-category">Relationship / category</label>
+              <select id="person-category" aria-describedby="pf-category-error">
+                <option value="Friend">Friend</option>
+                <option value="Family">Family</option>
+                <option value="Partner">Partner</option>
+                <option value="Colleague">Colleague</option>
+                <option value="Mentor">Mentor</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="people-field-error" id="pf-category-error">Choose a category.</span>
+            </div>
+            <div class="people-field" id="pf-birth">
+              <label for="person-birth">Birth date (optional)</label>
+              <input id="person-birth" type="date" aria-describedby="pf-birth-error">
+              <span class="people-field-error" id="pf-birth-error">Enter a valid date that is not in the future.</span>
+            </div>
+            <div class="people-field" id="pf-cadence">
+              <label for="person-cadence">Stay in touch every N days (optional)</label>
+              <input id="person-cadence" type="number" min="1" max="3650" step="1" inputmode="numeric" placeholder="e.g. 30" aria-describedby="pf-cadence-error">
+              <span class="people-field-error" id="pf-cadence-error">Use a whole number from 1 to 3650.</span>
+            </div>
+          </div>
+          <div class="people-field" id="pf-notes">
+            <label for="person-notes">Notes (optional)</label>
+            <textarea id="person-notes" maxlength="400" placeholder="Shared interests, last conversation, anything worth remembering"></textarea>
+          </div>
+          <p id="people-form-error" role="alert"></p>
+          <div class="people-form-actions">
+            <button id="people-submit" type="submit" class="btn btn-primary btn-sm">Add person</button>
+            <button id="people-cancel-edit" type="button" class="btn btn-quiet btn-sm" hidden>Cancel edit</button>
+            <span id="people-form-status" class="tarot-reading-meta" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div id="people-undo" class="people-undo" role="status" aria-live="polite">
+          <span id="people-undo-text"></span>
+          <button id="people-undo-btn" type="button" class="btn btn-quiet btn-sm">Undo</button>
+        </div>
+
+        <div class="people-birthdays" id="people-birthdays" hidden>
+          <h3>Birthdays in the next 30 days</h3>
+          <ul id="people-bday-list" class="people-bday-list"></ul>
+        </div>
+
+        <div class="people-list-head">
+          <div class="people-toolbar">
+            <div class="people-field">
+              <label for="people-search">Search by name</label>
+              <input id="people-search" type="search" placeholder="Type a name">
+            </div>
+            <div class="people-field">
+              <label for="people-filter">Filter by category</label>
+              <select id="people-filter"><option value="">All categories</option></select>
+            </div>
+            <div class="people-field">
+              <label for="people-sort">Sort by</label>
+              <select id="people-sort">
+                <option value="name">Name (A–Z)</option>
+                <option value="due">Next due (soonest)</option>
+              </select>
+            </div>
+          </div>
+          <p id="people-count" class="people-count" role="status" aria-live="polite"></p>
+        </div>
+        <ul id="people-list" class="people-list"></ul>
+        <p id="people-empty" class="route-empty">No people yet. Add someone above to start keeping track.</p>
+        <p id="people-no-matches" class="route-empty" hidden>No one matches this search or filter.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -877,6 +1549,16 @@
       <span>© 2026 Samaya</span>
     </div>
     <p class="disclaimer">For reflection and personal organisation only. Not medical, legal, or financial advice. Astrological timing is a tool for thoughtful planning, not a prediction of outcomes.</p>
+    <div class="theme-picker" role="group" aria-label="Appearance">
+      <label class="tp-label" for="theme-select">Theme</label>
+      <select class="theme-select" id="theme-select" aria-label="Choose theme">
+        <option value="parchment">Parchment (light)</option>
+        <option value="sage">Sage (light)</option>
+        <option value="midnight">Midnight (dark)</option>
+        <option value="ember">Ember (dark)</option>
+      </select>
+      <button id="install-app" class="btn btn-quiet btn-sm" type="button" aria-label="Install Samaya app" hidden>Install app</button>
+    </div>
   </div>
 </footer>
 <script>
@@ -1168,6 +1850,7 @@
   const GOLDEN_KEY = "samaya.golden.v1";
   const HABIT_KEY = "samaya.habits.v1";
   const JOURNAL_KEY = "samaya.journal.v1";
+  const RITUALS_KEY = "samaya.rituals.v1";
   const todayEl = document.getElementById("today-date");
   const taskForm = document.getElementById("task-form");
   const taskInput = document.getElementById("task-title");
@@ -1195,6 +1878,12 @@
   const journalText = document.getElementById("journal-text");
   const journalList = document.getElementById("journal-list");
   const journalEmpty = document.getElementById("journal-empty");
+  const ritualsDateEl = document.getElementById("rituals-date");
+  const ritualsResetBtn = document.getElementById("rituals-reset");
+  const ritualCustomForm = document.getElementById("ritual-custom-form");
+  const ritualCustomTitle = document.getElementById("ritual-custom-title");
+  const ritualCustomPeriod = document.getElementById("ritual-custom-period");
+  const ritualCustomError = document.getElementById("ritual-custom-error");
 
   const now = new Date();
   const todayKey = dateKey(now);
@@ -1267,6 +1956,7 @@
       li.append(checkbox, label, deleteBtn);
       taskList.appendChild(li);
     });
+    if (window.samayaGolden) window.samayaGolden.decorateToday();
   }
 
   taskForm.addEventListener("submit", (event) => {
@@ -1341,6 +2031,7 @@
       li.append(span, deleteBtn);
       eventList.appendChild(li);
     });
+    if (window.samayaGolden) window.samayaGolden.decorateCalendar();
   }
 
   calPrev.addEventListener("click", () => {
@@ -1366,64 +2057,11 @@
   });
 
   function isGoldenDate(date) {
-    const start = new Date(date.getFullYear(), 0, 0);
-    const dayOfYear = Math.floor((date - start) / 86400000);
-    return dayOfYear % 7 === 3;
+    if (!window.samayaGolden) return false;
+    return window.samayaGolden.compute(window.samayaGolden.effectiveBirthDate(), dateKey(date)).isGolden;
   }
   function renderGolden() {
-    goldenNote.textContent = "A day is marked golden when its day-of-year leaves a remainder of 3 after division by 7. This is a local planning cue, not an astrological claim.";
-    goldenList.textContent = "";
-    for (let i = 0; i < 30; i++) {
-      const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      const key = dateKey(date);
-      const golden = isGoldenDate(date);
-      const starred = starredGolden.indexOf(key) !== -1;
-
-      const li = document.createElement("li");
-      li.className = "golden-day" + (golden ? " is-golden" : "");
-      li.dataset.key = key;
-
-      const head = document.createElement("div");
-      head.className = "golden-day-head";
-
-      const num = document.createElement("span");
-      num.className = "golden-day-num";
-      num.textContent = String(date.getDate());
-
-      const weekday = document.createElement("span");
-      weekday.className = "golden-day-weekday";
-      weekday.textContent = date.toLocaleDateString(undefined, { weekday: "short" });
-
-      const badge = document.createElement("span");
-      badge.className = "golden-badge";
-      badge.textContent = "Golden";
-      badge.hidden = !golden;
-
-      const star = document.createElement("button");
-      star.type = "button";
-      star.className = "golden-star";
-      star.setAttribute("aria-label", "Star " + date.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }));
-      star.setAttribute("aria-pressed", starred ? "true" : "false");
-      star.textContent = starred ? "★" : "☆";
-      star.addEventListener("click", () => {
-        if (starredGolden.indexOf(key) === -1) starredGolden.push(key);
-        else starredGolden = starredGolden.filter((k) => k !== key);
-        safeWrite(GOLDEN_KEY, starredGolden);
-        renderGolden();
-      });
-
-      head.append(num, weekday, badge, star);
-
-      const desc = document.createElement("p");
-      desc.className = "golden-day-desc";
-      desc.textContent = golden ? "A day worth marking for planning or reflection." : "A regular day. You can still star it if it matters to you.";
-
-      li.append(head, desc);
-      goldenList.appendChild(li);
-    }
-    goldenSaved.textContent = starredGolden.length
-      ? "Starred days: " + starredGolden.map((k) => keyDate(k).toLocaleDateString(undefined, { day: "numeric", month: "short" })).join(", ")
-      : "No starred days yet. Tap a star to save one.";
+    if (window.samayaGolden) window.samayaGolden.renderGolden();
   }
 
   function habitStreak(habit) {
@@ -1551,9 +2189,159 @@
     renderJournal();
   });
 
+  const DEFAULT_RITUALS = [
+    { id: "m1", period: "morning", title: "Open with intention", note: "Write one line on how you want today to feel.", custom: false },
+    { id: "m2", period: "morning", title: "Move for ten minutes", note: "A short walk or stretch to wake the body.", custom: false },
+    { id: "m3", period: "morning", title: "Pick one anchor task", note: "Choose the single task that defines a good day.", custom: false },
+    { id: "m4", period: "morning", title: "Water before coffee", note: "A full glass of water before any caffeine.", custom: false },
+    { id: "e1", period: "evening", title: "Close the loops", note: "Note anything unfinished and park it for tomorrow.", custom: false },
+    { id: "e2", period: "evening", title: "Three-line journal", note: "What helped, what to release, one small win.", custom: false },
+    { id: "e3", period: "evening", title: "Screen-free wind-down", note: "Dim the lights; no screens for 20 minutes.", custom: false },
+    { id: "e4", period: "evening", title: "Set one morning intent", note: "The one thing to do first tomorrow morning.", custom: false }
+  ];
+  function ritualsStore() {
+    const raw = safeRead(RITUALS_KEY);
+    const s = { custom: [], done: {} };
+    if (raw && typeof raw === "object") {
+      if (Array.isArray(raw.custom)) s.custom = raw.custom;
+      if (raw.done && typeof raw.done === "object") s.done = raw.done;
+    }
+    return s;
+  }
+  function ritualsStepsFor(period, store) {
+    const defs = DEFAULT_RITUALS.filter((d) => d.period === period);
+    const cust = (store.custom || []).filter((c) => c.period === period);
+    return defs.concat(cust);
+  }
+  function pruneRituals(st) {
+    const cutoff = new Date(now);
+    cutoff.setDate(cutoff.getDate() - 29);
+    const cutoffKey = dateKey(cutoff);
+    Object.keys(st.done).forEach((dk) => { if (dk < cutoffKey) delete st.done[dk]; });
+  }
+  function renderRituals() {
+    if (ritualsDateEl) ritualsDateEl.textContent = "Today · " + now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    const store = ritualsStore();
+    const done = store.done[todayKey] || [];
+    ["morning", "evening"].forEach((period) => {
+      const seqEl = document.getElementById("ritual-seq-" + period);
+      if (!seqEl) return;
+      const listEl = document.getElementById("ritual-" + period + "-steps");
+      const countEl = document.getElementById("ritual-" + period + "-count");
+      const bar = seqEl.querySelector(".ritual-progress");
+      const barFill = bar.querySelector("span");
+      const steps = ritualsStepsFor(period, store);
+      listEl.textContent = "";
+      let doneCount = 0;
+      steps.forEach((step) => {
+        const isDone = done.indexOf(step.id) !== -1;
+        if (isDone) doneCount++;
+        const li = document.createElement("li");
+        li.className = "ritual-step" + (isDone ? " is-done" : "");
+        li.dataset.id = step.id;
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = "rs-" + step.id;
+        cb.checked = isDone;
+        cb.setAttribute("aria-label", step.title + (step.note ? " — " + step.note : "") + (isDone ? " (done today)" : " (not done today)"));
+        cb.addEventListener("change", () => {
+          const st = ritualsStore();
+          if (st.done[todayKey] === undefined) st.done[todayKey] = [];
+          if (cb.checked) {
+            if (st.done[todayKey].indexOf(step.id) === -1) st.done[todayKey].push(step.id);
+          } else {
+            st.done[todayKey] = st.done[todayKey].filter((id) => id !== step.id);
+          }
+          pruneRituals(st);
+          safeWrite(RITUALS_KEY, st);
+          renderRituals();
+        });
+        const label = document.createElement("label");
+        label.className = "ritual-step-label";
+        label.htmlFor = cb.id;
+        const t = document.createElement("span");
+        t.className = "rs-title";
+        t.textContent = step.title;
+        label.appendChild(t);
+        if (step.note) {
+          const n = document.createElement("span");
+          n.className = "rs-note";
+          n.textContent = step.note;
+          label.appendChild(n);
+        }
+        li.appendChild(cb);
+        li.appendChild(label);
+        if (step.custom) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "icon-btn";
+          del.setAttribute("aria-label", "Delete step: " + step.title);
+          del.textContent = "\u00d7";
+          del.addEventListener("click", () => {
+            const st = ritualsStore();
+            st.custom = st.custom.filter((c) => c.id !== step.id);
+            Object.keys(st.done).forEach((dk) => { st.done[dk] = (st.done[dk] || []).filter((id) => id !== step.id); });
+            pruneRituals(st);
+            safeWrite(RITUALS_KEY, st);
+            renderRituals();
+          });
+          li.appendChild(del);
+        }
+        listEl.appendChild(li);
+      });
+      const total = steps.length;
+      countEl.textContent = doneCount + " of " + total;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      barFill.style.width = pct + "%";
+      bar.setAttribute("aria-valuenow", String(doneCount));
+      bar.setAttribute("aria-valuemax", String(total));
+      seqEl.classList.toggle("complete", total > 0 && doneCount === total);
+    });
+  }
+  function showRitualError(msg) {
+    ritualCustomForm.classList.add("is-error");
+    ritualCustomError.textContent = msg;
+  }
+  function hideRitualError() {
+    ritualCustomForm.classList.remove("is-error");
+    ritualCustomError.textContent = "";
+  }
+  ritualCustomForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const title = ritualCustomTitle.value.trim();
+    const period = ritualCustomPeriod.value === "evening" ? "evening" : "morning";
+    if (!title) {
+      showRitualError("Enter a short step, like \u201cBrew tea.\u201d");
+      return;
+    }
+    if (title.length > 80) {
+      showRitualError("Keep it under 80 characters.");
+      return;
+    }
+    const store = ritualsStore();
+    const all = DEFAULT_RITUALS.concat(store.custom);
+    const dup = all.some((s) => s.period === period && s.title.trim().toLowerCase() === title.toLowerCase());
+    if (dup) {
+      showRitualError("That step already exists for " + period + ".");
+      return;
+    }
+    store.custom.push({ id: uid(), title: title, note: "", period: period, custom: true });
+    safeWrite(RITUALS_KEY, store);
+    hideRitualError();
+    ritualCustomTitle.value = "";
+    renderRituals();
+  });
+  ritualCustomTitle.addEventListener("input", hideRitualError);
+  ritualsResetBtn.addEventListener("click", () => {
+    const store = ritualsStore();
+    if (store.done[todayKey]) delete store.done[todayKey];
+    safeWrite(RITUALS_KEY, store);
+    renderRituals();
+  });
+
   function applyRoute() {
     const hash = (location.hash || "").replace(/^#/, "");
-    const valid = ["today", "calendar", "golden", "habits", "journal"].indexOf(hash) !== -1;
+    const valid = ["today", "calendar", "golden", "habits", "journal", "rituals", "tarot", "people"].indexOf(hash) !== -1;
     const routeAttr = document.body.getAttribute("data-route") || "";
     document.body.setAttribute("data-route", valid ? hash : "");
     if (routeAttr !== (valid ? hash : "")) {
@@ -1562,6 +2350,9 @@
       if (hash === "golden") renderGolden();
       if (hash === "habits") renderHabits();
       if (hash === "journal") renderJournal();
+      if (hash === "rituals") renderRituals();
+      if (hash === "tarot" && window.samayaRenderTarot) window.samayaRenderTarot();
+      if (hash === "people" && window.samayaRenderPeople) window.samayaRenderPeople();
     }
   }
   window.addEventListener("hashchange", applyRoute);
@@ -1572,7 +2363,1146 @@
     renderGolden();
     renderHabits();
     renderJournal();
+    renderRituals();
+    if (window.samayaRenderTarot) window.samayaRenderTarot();
+    if (window.samayaRenderPeople) window.samayaRenderPeople();
   });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  const KEY = "samaya.theme.v1";
+  const THEMES = ["parchment", "sage", "midnight", "ember"];
+  const swatches = Array.prototype.slice.call(document.querySelectorAll(".theme-swatch"));
+  const selects = Array.prototype.slice.call(document.querySelectorAll(".theme-select"));
+  function current() {
+    const t = document.documentElement.getAttribute("data-theme");
+    return THEMES.indexOf(t) !== -1 ? t : "parchment";
+  }
+  function sync() {
+    const c = current();
+    swatches.forEach((b) => b.setAttribute("aria-pressed", b.dataset.theme === c ? "true" : "false"));
+    selects.forEach((s) => { s.value = c; });
+  }
+  function apply(name) {
+    if (THEMES.indexOf(name) === -1) name = "parchment";
+    document.documentElement.setAttribute("data-theme", name);
+    try { window.localStorage.setItem(KEY, name); } catch (e) {}
+    sync();
+  }
+  swatches.forEach((b) => b.addEventListener("click", () => apply(b.dataset.theme)));
+  selects.forEach((s) => s.addEventListener("change", () => apply(s.value)));
+  sync();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  const KEY = "samaya.tarot.v1";
+  const MAJOR = [
+    ["0", "The Fool", "beginnings, openness, a light step", "rashness, avoiding a clear look"],
+    ["1", "The Magician", "skill, focus, tools in reach", "scattered effort, self-doubt"],
+    ["2", "The High Priestess", "quiet knowing, patience", "ignored intuition, hidden facts"],
+    ["3", "The Empress", "nurture, abundance, ease", "neglect, creative block"],
+    ["4", "The Emperor", "structure, steady boundaries", "control, rigidity"],
+    ["5", "The Hierophant", "tradition, shared values", "questioning rules, a custom path"],
+    ["6", "The Lovers", "alignment, honest choice", "mixed signals, indecision"],
+    ["7", "The Chariot", "direction, momentum", "pulled ways, lost focus"],
+    ["8", "Strength", "gentle courage, patience", "self-criticism, force"],
+    ["9", "The Hermit", "solitude, inner light", "withdrawal, overthinking"],
+    ["10", "Wheel of Fortune", "turning point, timing", "resistance to change"],
+    ["11", "Justice", "fairness, a clear account", "bias, avoided responsibility"],
+    ["12", "The Hanged Man", "a new angle, a willing pause", "stalling, a fixed view"],
+    ["13", "Death", "an ending, clean release", "clinging, slow transition"],
+    ["14", "Temperance", "balance, a measured pace", "excess, impatience"],
+    ["15", "The Devil", "habit, attachment", "breaking a loop, reclaimed choice"],
+    ["16", "The Tower", "sudden shift, truth surfacing", "delayed reckoning, quiet rebuild"],
+    ["17", "The Star", "hope, steady repair", "discouragement, a lost thread"],
+    ["18", "The Moon", "uncertainty, vivid dreams", "clarity returning"],
+    ["19", "The Sun", "warmth, clarity, shared joy", "dimmed enthusiasm, overdoing it"],
+    ["20", "Judgement", "review, a waking call", "self-blame, postponement"],
+    ["21", "The World", "completion, the whole picture", "loose ends, the last stretch"]
+  ];
+  const SUITS = [
+    { key: "cups", name: "Cups", theme: "feeling and connection" },
+    { key: "pentacles", name: "Pentacles", theme: "work, body, and resources" },
+    { key: "swords", name: "Swords", theme: "thought and clear choices" },
+    { key: "wands", name: "Wands", theme: "energy and initiative" }
+  ];
+  const RANKS = [
+    ["Ace", "a fresh start", "a stalled beginning"],
+    ["Two", "a deliberate choice", "hesitation"],
+    ["Three", "shared momentum", "misalignment"],
+    ["Four", "steady ground", "restlessness"],
+    ["Five", "a needed reckoning", "avoided tension"],
+    ["Six", "a simpler balance", "uneven give and take"],
+    ["Seven", "a quiet test", "second-guessing"],
+    ["Eight", "steady progress", "scattered energy"],
+    ["Nine", "near completion", "weary patience"],
+    ["Ten", "a full chapter", "carrying too much"],
+    ["Page", "curiosity", "restlessness"],
+    ["Knight", "forward motion", "rushing ahead"],
+    ["Queen", "steady care", "over-extending"],
+    ["King", "calm command", "rigidity"]
+  ];
+  const DECK = [];
+  MAJOR.forEach((m) => DECK.push({
+    id: "major-" + m[0], name: m[1], arcana: "major", suit: "Major", rank: m[0],
+    up: m[2], rev: m[3]
+  }));
+  SUITS.forEach((s) => RANKS.forEach((r) => DECK.push({
+    id: s.key + "-" + r[0].toLowerCase(),
+    name: r[0] + " of " + s.name,
+    arcana: "minor", suit: s.name, rank: r[0],
+    up: r[1] + " in " + s.theme,
+    rev: r[2] + " in " + s.theme
+  })));
+  const BY_ID = {};
+  DECK.forEach((c) => { BY_ID[c.id] = c; });
+  window.samayaTarotDeck = DECK.map((c) => Object.assign({}, c));
+
+  const GLYPHS = {
+    major: '<circle cx="32" cy="32" r="11"/><path d="M32 6v11M32 47v11M6 32h11M47 32h11M14 14l8 8M42 42l8 8M50 14l-8 8M22 42l-8 8"/>',
+    Cups: '<path d="M18 15h28v12c0 10-6 17-14 17s-14-7-14-17z"/><path d="M32 44v8M22 52h20"/>',
+    Pentacles: '<path d="M32 8l14 10-5 18H23l-5-18z"/><path d="M32 42v14"/>',
+    Swords: '<path d="M32 8l4 35-4 6-4-6z"/><path d="M18 42h28M32 49v7"/>',
+    Wands: '<path d="M23 54l18-44"/><path d="M30 30l10 6M35 18l9 4M27 41l-9-5"/>'
+  };
+  const BACK_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="14"/><path d="M32 8v48M8 32h48M15 15l34 34M49 15L15 49"/></svg>';
+  function glyph(card) {
+    const p = GLYPHS[card.arcana === "major" ? "major" : card.suit] || GLYPHS.major;
+    return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+
+  const cardEl = document.getElementById("tarot-card");
+  const intentionEl = document.getElementById("tarot-intention");
+  const statusEl = document.getElementById("tarot-status");
+  const currentEl = document.getElementById("tarot-current");
+  const saveRowEl = document.getElementById("tarot-save-row");
+  const savedNoteEl = document.getElementById("tarot-saved-note");
+  const historyListEl = document.getElementById("tarot-history-list");
+  const historyEmptyEl = document.getElementById("tarot-history-empty");
+  let current = null;
+
+  function dateKey(d) {
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+  }
+  function readStore() {
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
+    const out = { daily: null, readings: [] };
+    if (s && typeof s === "object") {
+      if (s.daily && typeof s.daily === "object" && /^\d{4}-\d{2}-\d{2}$/.test(s.daily.date || "") && BY_ID[s.daily.cardId]) {
+        out.daily = { date: s.daily.date, cardId: s.daily.cardId, reversed: !!s.daily.reversed, revealed: !!s.daily.revealed };
+      }
+      if (Array.isArray(s.readings)) out.readings = s.readings;
+    }
+    return out;
+  }
+  function writeStore(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function uid() {
+    return "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function randInt(n) { return Math.floor(Math.random() * n); }
+  function shuffledIds() {
+    const ids = DECK.map((c) => c.id);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = randInt(i + 1);
+      const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+    }
+    return ids;
+  }
+
+  function makeSlot(slot, index) {
+    const card = BY_ID[slot.cardId];
+    const wrap = document.createElement("div");
+    wrap.className = "tarot-slot";
+    const pos = document.createElement("div");
+    pos.className = "tarot-position";
+    pos.textContent = slot.position;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tarot-flip" + (slot.revealed ? " is-revealed" : "");
+    btn.dataset.index = String(index);
+    btn.setAttribute("aria-pressed", slot.revealed ? "true" : "false");
+    btn.setAttribute("aria-label", slot.revealed
+      ? slot.position + ": " + card.name + ", " + (slot.reversed ? "reversed" : "upright") + ". " + (slot.reversed ? card.rev : card.up)
+      : slot.position + " card, face down. Activate to reveal.");
+
+    const inner = document.createElement("span");
+    inner.className = "tarot-flip-inner";
+    const back = document.createElement("span");
+    back.className = "tarot-back";
+    back.innerHTML = BACK_SVG + "<span>Turn card</span>";
+    const face = document.createElement("span");
+    face.className = "tarot-face" + (slot.reversed ? " is-reversed" : "");
+    const head = document.createElement("span");
+    head.className = "tarot-face-head";
+    const num = document.createElement("span");
+    num.className = "tarot-face-num";
+    num.textContent = card.arcana === "major" ? "Major " + card.rank : card.suit;
+    const orient = document.createElement("span");
+    orient.className = "tarot-orient";
+    orient.textContent = slot.reversed ? "Reversed" : "Upright";
+    head.appendChild(num); head.appendChild(orient);
+    const orn = document.createElement("span");
+    orn.className = "tarot-ornament";
+    orn.innerHTML = glyph(card);
+    const foot = document.createElement("span");
+    const title = document.createElement("span");
+    title.className = "tarot-face-title";
+    title.textContent = card.name;
+    const keys = document.createElement("span");
+    keys.className = "tarot-face-keys";
+    keys.textContent = slot.reversed ? card.rev : card.up;
+    foot.appendChild(title); foot.appendChild(keys);
+    face.appendChild(head); face.appendChild(orn); face.appendChild(foot);
+    inner.appendChild(back); inner.appendChild(face);
+    btn.appendChild(inner);
+
+    btn.addEventListener("click", () => {
+      slot.revealed = !slot.revealed;
+      if (current && current.spread === "daily") {
+        const s = readStore();
+        if (s.daily && s.daily.date === current.date) {
+          s.daily.revealed = slot.revealed;
+          writeStore(s);
+        }
+      }
+      renderCurrent();
+    });
+    wrap.appendChild(pos); wrap.appendChild(btn);
+    return wrap;
+  }
+
+  function renderCurrent() {
+    currentEl.textContent = "";
+    if (!current) {
+      saveRowEl.hidden = true;
+      return;
+    }
+    const head = document.createElement("div");
+    head.className = "tarot-reading-head";
+    const title = document.createElement("h3");
+    title.textContent = current.spread === "daily" ? "Your card for today" : "Past, present, future";
+    const meta = document.createElement("span");
+    meta.className = "tarot-reading-meta";
+    meta.textContent = current.date + " · " + current.cards.length + " card" + (current.cards.length === 1 ? "" : "s");
+    head.appendChild(title); head.appendChild(meta);
+    const row = document.createElement("div");
+    row.className = "tarot-row";
+    current.cards.forEach((slot, i) => row.appendChild(makeSlot(slot, i)));
+    currentEl.appendChild(head);
+    currentEl.appendChild(row);
+    saveRowEl.hidden = false;
+  }
+
+  function loadOrDrawDaily() {
+    const s = readStore();
+    const today = dateKey(new Date());
+    if (s.daily && s.daily.date === today) {
+      return { spread: "daily", date: today, cards: [
+        { cardId: s.daily.cardId, reversed: s.daily.reversed, position: "Daily", revealed: !!s.daily.revealed }
+      ]};
+    }
+    const prevId = s.daily ? s.daily.cardId : null;
+    const pool = DECK.filter((c) => c.id !== prevId);
+    const pick = pool[randInt(pool.length)];
+    const reversed = Math.random() < 0.5;
+    s.daily = { date: today, cardId: pick.id, reversed: reversed, revealed: false };
+    writeStore(s);
+    return { spread: "daily", date: today, cards: [
+      { cardId: pick.id, reversed: reversed, position: "Daily", revealed: false }
+    ]};
+  }
+  function drawDaily() {
+    current = loadOrDrawDaily();
+    savedNoteEl.textContent = "";
+    statusEl.textContent = "Daily card ready. Turn the card to reveal it.";
+    renderCurrent();
+  }
+
+  function drawThree() {
+    const ids = shuffledIds();
+    const positions = ["Past", "Present", "Future"];
+    current = {
+      spread: "three", date: dateKey(new Date()),
+      cards: ids.slice(0, 3).map((id, i) => ({
+        cardId: id, reversed: Math.random() < 0.5, position: positions[i], revealed: false
+      }))
+    };
+    savedNoteEl.textContent = "";
+    statusEl.textContent = "Three unique cards drawn. Turn each card to reveal it.";
+    renderCurrent();
+  }
+
+  function renderHistory() {
+    const s = readStore();
+    const items = s.readings.filter((r) => r && r.spread && Array.isArray(r.cards));
+    historyListEl.textContent = "";
+    historyEmptyEl.hidden = items.length > 0;
+    document.getElementById("tarot-clear").disabled = items.length === 0;
+    items.forEach((entry) => {
+      const li = document.createElement("li");
+      li.className = "tarot-history-item";
+      li.dataset.id = entry.id || "";
+      const head = document.createElement("div");
+      head.className = "tarot-hi-head";
+      const title = document.createElement("span");
+      title.className = "tarot-hi-title";
+      title.textContent = (entry.spread === "daily" ? "Daily card" : "3-card spread") + " · " + (entry.date || "—");
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "icon-btn";
+      del.setAttribute("aria-label", "Delete reading from " + (entry.date || "unknown date"));
+      del.textContent = "\u00d7";
+      del.addEventListener("click", () => {
+        const st = readStore();
+        st.readings = st.readings.filter((r) => r.id !== entry.id);
+        writeStore(st);
+        renderHistory();
+        statusEl.textContent = "Reading deleted.";
+      });
+      head.appendChild(title); head.appendChild(del);
+      li.appendChild(head);
+      if (entry.intention) {
+        const p = document.createElement("p");
+        p.className = "tarot-hi-intention";
+        p.textContent = "\u201c" + entry.intention + "\u201d";
+        li.appendChild(p);
+      }
+      const ul = document.createElement("ul");
+      ul.className = "tarot-hi-cards";
+      entry.cards.forEach((c) => {
+        const card = BY_ID[c.cardId];
+        if (!card) return;
+        const cLi = document.createElement("li");
+        cLi.textContent = c.position + ": " + card.name + " (" + (c.reversed ? "reversed" : "upright") + ") \u2014 " + (c.reversed ? card.rev : card.up);
+        ul.appendChild(cLi);
+      });
+      li.appendChild(ul);
+      historyListEl.appendChild(li);
+    });
+  }
+
+  function saveCurrent() {
+    if (!current) return;
+    const s = readStore();
+    s.readings.unshift({
+      id: uid(),
+      date: current.date,
+      spread: current.spread,
+      intention: intentionEl.value.trim().slice(0, 120),
+      cards: current.cards.map((c) => ({ cardId: c.cardId, position: c.position, reversed: c.reversed })),
+      createdAt: new Date().toISOString()
+    });
+    writeStore(s);
+    intentionEl.value = "";
+    savedNoteEl.textContent = "Saved to history.";
+    statusEl.textContent = "Reading saved to history.";
+    renderHistory();
+  }
+
+  document.getElementById("tarot-daily").addEventListener("click", drawDaily);
+  document.getElementById("tarot-three").addEventListener("click", drawThree);
+  document.getElementById("tarot-reveal-all").addEventListener("click", () => {
+    if (!current) { statusEl.textContent = "Draw a card first."; return; }
+    current.cards.forEach((slot) => { slot.revealed = true; });
+    if (current.spread === "daily") {
+      const s = readStore();
+      if (s.daily && s.daily.date === current.date) { s.daily.revealed = true; writeStore(s); }
+    }
+    renderCurrent();
+    statusEl.textContent = "All cards revealed.";
+  });
+  document.getElementById("tarot-save").addEventListener("click", saveCurrent);
+  document.getElementById("tarot-clear").addEventListener("click", () => {
+    const s = readStore();
+    s.readings = [];
+    writeStore(s);
+    renderHistory();
+    statusEl.textContent = "Reading history cleared.";
+  });
+
+  function renderTarot() {
+    const s = readStore();
+    const today = dateKey(new Date());
+    const isNewDay = !(s.daily && s.daily.date === today);
+    current = loadOrDrawDaily();
+    statusEl.textContent = isNewDay ? "A new card for today is ready. Turn it to reveal." : "Your card for today is ready.";
+    renderCurrent();
+    renderHistory();
+  }
+  window.samayaRenderTarot = renderTarot;
+  renderTarot();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  const KEY = "samaya.people.v1";
+  const CATEGORIES = ["Friend", "Family", "Partner", "Colleague", "Mentor", "Other"];
+  const form = document.getElementById("people-form");
+  const nameEl = document.getElementById("person-name");
+  const categoryEl = document.getElementById("person-category");
+  const birthEl = document.getElementById("person-birth");
+  const cadenceEl = document.getElementById("person-cadence");
+  const notesEl = document.getElementById("person-notes");
+  const formError = document.getElementById("people-form-error");
+  const formStatus = document.getElementById("people-form-status");
+  const submitBtn = document.getElementById("people-submit");
+  const cancelBtn = document.getElementById("people-cancel-edit");
+  const undoBox = document.getElementById("people-undo");
+  const undoText = document.getElementById("people-undo-text");
+  const bdaySection = document.getElementById("people-birthdays");
+  const bdayList = document.getElementById("people-bday-list");
+  const searchEl = document.getElementById("people-search");
+  const filterEl = document.getElementById("people-filter");
+  const sortEl = document.getElementById("people-sort");
+  const countEl = document.getElementById("people-count");
+  const listEl = document.getElementById("people-list");
+  const emptyEl = document.getElementById("people-empty");
+  const noMatchesEl = document.getElementById("people-no-matches");
+  let editingId = null;
+  let deleted = null;
+
+  function dateKey(d) {
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+  }
+  function todayKey() { return dateKey(new Date()); }
+  function parseDateKey(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return null;
+    const p = s.split("-").map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return null;
+    return p;
+  }
+  function utcDay(key) {
+    const p = key.split("-").map(Number);
+    return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000;
+  }
+  function addDays(key, n) {
+    const p = key.split("-").map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)).toISOString().slice(0, 10);
+  }
+  function daysBetween(fromKey, toKey) { return utcDay(toKey) - utcDay(fromKey); }
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function formatShortDate(key) {
+    const d = new Date(key + "T00:00:00");
+    return isNaN(d.getTime()) ? key : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+  function formatLongDate(key) {
+    const d = new Date(key + "T00:00:00");
+    return isNaN(d.getTime()) ? key : d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+  }
+  function birthdayOccurrence(birthKey, year) {
+    const p = birthKey.split("-").map(Number);
+    const day = (p[1] === 2 && p[2] === 29 && !isLeap(year)) ? 28 : p[2];
+    return [year, String(p[1]).padStart(2, "0"), String(day).padStart(2, "0")].join("-");
+  }
+  function nextBirthday(birthKey, fromKey) {
+    const year = Number(fromKey.slice(0, 4));
+    let occ = birthdayOccurrence(birthKey, year);
+    if (occ < fromKey) occ = birthdayOccurrence(birthKey, year + 1);
+    return occ;
+  }
+  function dueInfo(person, fromKey) {
+    const cad = person.cadenceDays;
+    if (!cad) return { kind: "none", label: "No cadence", dueKey: null, sortDays: 99999 };
+    const dueKey = person.lastContacted ? addDays(person.lastContacted, cad) : fromKey;
+    const diff = daysBetween(fromKey, dueKey);
+    if (diff < 0) return { kind: "overdue", label: "Overdue by " + (-diff) + " day" + (-diff === 1 ? "" : "s"), dueKey: dueKey, sortDays: diff };
+    if (diff === 0) return { kind: "due", label: person.lastContacted ? "Due today" : "Due now (never contacted)", dueKey: dueKey, sortDays: 0 };
+    return { kind: "upcoming", label: "Due in " + diff + " day" + (diff === 1 ? "" : "s"), dueKey: dueKey, sortDays: diff };
+  }
+  function readStore() {
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
+    return { people: (s && Array.isArray(s.people)) ? s.people : [] };
+  }
+  function writeStore(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function uid() {
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function clearErrors() {
+    ["name", "category", "birth", "cadence"].forEach((k) => document.getElementById("pf-" + k).classList.remove("is-error"));
+    formError.textContent = "";
+    formError.classList.remove("show");
+  }
+  function fieldError(key, msg) {
+    document.getElementById("pf-" + key).classList.add("is-error");
+    formError.textContent = msg;
+    formError.classList.add("show");
+  }
+  function validate() {
+    clearErrors();
+    const name = nameEl.value.trim();
+    if (!name) { fieldError("name", "Enter a name before saving."); nameEl.focus(); return null; }
+    if (name.length > 80) { fieldError("name", "Keep the name under 80 characters."); nameEl.focus(); return null; }
+    const category = CATEGORIES.indexOf(categoryEl.value) !== -1 ? categoryEl.value : "Other";
+    const birth = birthEl.value.trim();
+    if (birth) {
+      if (!parseDateKey(birth)) { fieldError("birth", "Enter a valid birth date."); birthEl.focus(); return null; }
+      if (birth > todayKey()) { fieldError("birth", "Birth date cannot be in the future."); birthEl.focus(); return null; }
+    }
+    const rawCad = cadenceEl.value.trim();
+    let cadence = null;
+    if (rawCad) {
+      if (!/^\d+$/.test(rawCad)) { fieldError("cadence", "Use a whole number of days, like 30."); cadenceEl.focus(); return null; }
+      cadence = Number(rawCad);
+      if (cadence < 1 || cadence > 3650) { fieldError("cadence", "Cadence must be between 1 and 3650 days."); cadenceEl.focus(); return null; }
+    }
+    return { name: name, category: category, birthDate: birth || "", cadenceDays: cadence, notes: notesEl.value.trim().slice(0, 400) };
+  }
+  function resetForm() {
+    editingId = null;
+    form.reset();
+    categoryEl.value = "Friend";
+    submitBtn.textContent = "Add person";
+    cancelBtn.hidden = true;
+    clearErrors();
+  }
+  function startEdit(id) {
+    const p = readStore().people.find((x) => x.id === id);
+    if (!p) return;
+    editingId = id;
+    clearErrors();
+    nameEl.value = p.name || "";
+    categoryEl.value = CATEGORIES.indexOf(p.category) !== -1 ? p.category : "Other";
+    birthEl.value = p.birthDate || "";
+    cadenceEl.value = p.cadenceDays ? String(p.cadenceDays) : "";
+    notesEl.value = p.notes || "";
+    submitBtn.textContent = "Save changes";
+    cancelBtn.hidden = false;
+    formStatus.textContent = "Editing " + p.name + ".";
+    nameEl.focus();
+  }
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = validate();
+    if (!data) return;
+    const s = readStore();
+    if (editingId) {
+      const idx = s.people.findIndex((x) => x.id === editingId);
+      if (idx !== -1) {
+        s.people[idx] = Object.assign({}, s.people[idx], data);
+        writeStore(s);
+        formStatus.textContent = "Saved changes to " + data.name + ".";
+      }
+    } else {
+      s.people.unshift({
+        id: uid(),
+        name: data.name,
+        category: data.category,
+        birthDate: data.birthDate,
+        notes: data.notes,
+        cadenceDays: data.cadenceDays,
+        lastContacted: null,
+        createdAt: new Date().toISOString()
+      });
+      writeStore(s);
+      formStatus.textContent = "Added " + data.name + ".";
+    }
+    resetForm();
+    renderPeople();
+  });
+  cancelBtn.addEventListener("click", () => {
+    resetForm();
+    formStatus.textContent = "Edit cancelled.";
+  });
+  [nameEl, birthEl, cadenceEl].forEach((el) => el.addEventListener("input", clearErrors));
+
+  function hideUndo() {
+    deleted = null;
+    undoBox.classList.remove("show");
+    undoText.textContent = "";
+  }
+  document.getElementById("people-undo-btn").addEventListener("click", () => {
+    if (!deleted) return;
+    const s = readStore();
+    s.people.splice(Math.min(deleted.index, s.people.length), 0, deleted.person);
+    writeStore(s);
+    formStatus.textContent = "Restored " + deleted.person.name + ".";
+    hideUndo();
+    renderPeople();
+  });
+
+  function refreshFilterOptions(people) {
+    const current = filterEl.value;
+    const cats = CATEGORIES.slice();
+    people.forEach((p) => { if (p.category && cats.indexOf(p.category) === -1) cats.push(p.category); });
+    filterEl.textContent = "";
+    const all = document.createElement("option");
+    all.value = ""; all.textContent = "All categories";
+    filterEl.appendChild(all);
+    cats.forEach((c) => {
+      const o = document.createElement("option");
+      o.value = c; o.textContent = c;
+      filterEl.appendChild(o);
+    });
+    filterEl.value = cats.indexOf(current) !== -1 ? current : "";
+  }
+
+  function renderPeople() {
+    const people = readStore().people;
+    const from = todayKey();
+    refreshFilterOptions(people);
+
+    // Upcoming birthdays (next 30 days inclusive)
+    const bdays = [];
+    people.forEach((p) => {
+      if (!p.birthDate) return;
+      const occ = nextBirthday(p.birthDate, from);
+      const diff = daysBetween(from, occ);
+      if (diff >= 0 && diff <= 30) bdays.push({ person: p, date: occ, diff: diff });
+    });
+    bdays.sort((a, b) => a.diff - b.diff || (a.person.name || "").localeCompare(b.person.name || ""));
+    bdayList.textContent = "";
+    bdays.forEach((b) => {
+      const li = document.createElement("li");
+      li.className = "people-bday";
+      const when = b.diff === 0 ? "Today" : b.diff === 1 ? "Tomorrow" : "In " + b.diff + " days";
+      li.textContent = b.person.name + " · " + formatShortDate(b.date) + " (" + when + ")";
+      bdayList.appendChild(li);
+    });
+    bdaySection.hidden = bdays.length === 0;
+
+    // Search, filter, sort
+    const q = searchEl.value.trim().toLowerCase();
+    const cat = filterEl.value;
+    const shown = people.filter((p) => {
+      if (cat && p.category !== cat) return false;
+      if (q && (p.name || "").toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    shown.sort((a, b) => {
+      if (sortEl.value === "due") {
+        const da = dueInfo(a, from).sortDays, db = dueInfo(b, from).sortDays;
+        if (da !== db) return da - db;
+      }
+      return (a.name || "").localeCompare(b.name || "");
+    });
+
+    countEl.textContent = people.length === 0
+      ? "0 people saved"
+      : shown.length + " of " + people.length + " shown";
+    emptyEl.hidden = people.length > 0;
+    noMatchesEl.hidden = !(people.length > 0 && shown.length === 0);
+    listEl.textContent = "";
+    shown.forEach((p) => {
+      const due = dueInfo(p, from);
+      const li = document.createElement("li");
+      li.className = "person-item";
+      li.dataset.id = p.id;
+
+      const head = document.createElement("div");
+      head.className = "person-head";
+      const nameWrap = document.createElement("div");
+      const name = document.createElement("span");
+      name.className = "person-name";
+      name.textContent = p.name;
+      const catBadge = document.createElement("span");
+      catBadge.className = "person-cat";
+      catBadge.textContent = p.category || "Other";
+      nameWrap.appendChild(name); nameWrap.appendChild(catBadge);
+
+      const badges = document.createElement("div");
+      badges.className = "people-badges";
+      const dueBadge = document.createElement("span");
+      dueBadge.className = "people-badge " + due.kind;
+      dueBadge.textContent = due.label;
+      badges.appendChild(dueBadge);
+      const bdayHit = bdays.find((b) => b.person.id === p.id);
+      if (bdayHit) {
+        const bb = document.createElement("span");
+        bb.className = "people-badge";
+        bb.textContent = "Birthday " + (bdayHit.diff === 0 ? "today" : "in " + bdayHit.diff + " days");
+        badges.appendChild(bb);
+      }
+      head.appendChild(nameWrap); head.appendChild(badges);
+      li.appendChild(head);
+
+      const meta = document.createElement("div");
+      meta.className = "person-meta";
+      const bits = [];
+      if (p.birthDate) bits.push("Born " + formatLongDate(p.birthDate));
+      if (p.cadenceDays) bits.push("Every " + p.cadenceDays + " days");
+      bits.push(p.lastContacted ? "Last contacted " + formatLongDate(p.lastContacted) : "Not contacted yet");
+      if (due.dueKey && p.cadenceDays) bits.push("Next due " + formatLongDate(due.dueKey));
+      bits.forEach((b) => {
+        const s = document.createElement("span");
+        s.textContent = b;
+        meta.appendChild(s);
+      });
+      li.appendChild(meta);
+      if (p.notes) {
+        const n = document.createElement("p");
+        n.className = "person-notes";
+        n.textContent = p.notes;
+        li.appendChild(n);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "person-actions";
+      const contactBtn = document.createElement("button");
+      contactBtn.type = "button";
+      contactBtn.className = "btn btn-primary btn-sm";
+      contactBtn.textContent = "Mark contacted today";
+      contactBtn.setAttribute("aria-label", "Mark " + p.name + " contacted today");
+      contactBtn.addEventListener("click", () => {
+        const s = readStore();
+        const target = s.people.find((x) => x.id === p.id);
+        if (target) target.lastContacted = todayKey();
+        writeStore(s);
+        formStatus.textContent = "Marked " + p.name + " contacted today.";
+        renderPeople();
+      });
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn btn-quiet btn-sm";
+      editBtn.textContent = "Edit";
+      editBtn.setAttribute("aria-label", "Edit " + p.name);
+      editBtn.addEventListener("click", () => startEdit(p.id));
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-quiet btn-sm";
+      delBtn.textContent = "Delete";
+      delBtn.setAttribute("aria-label", "Delete " + p.name);
+      delBtn.addEventListener("click", () => {
+        const s = readStore();
+        const idx = s.people.findIndex((x) => x.id === p.id);
+        if (idx === -1) return;
+        deleted = { person: s.people[idx], index: idx };
+        s.people.splice(idx, 1);
+        writeStore(s);
+        undoText.textContent = "Deleted " + p.name + ".";
+        undoBox.classList.add("show");
+        if (editingId === p.id) resetForm();
+        formStatus.textContent = "Deleted " + p.name + ". Undo is available until you reload.";
+        renderPeople();
+      });
+      actions.appendChild(contactBtn); actions.appendChild(editBtn); actions.appendChild(delBtn);
+      li.appendChild(actions);
+      listEl.appendChild(li);
+    });
+  }
+
+  [searchEl, filterEl, sortEl].forEach((el) => el.addEventListener("input", renderPeople));
+  [searchEl, filterEl, sortEl].forEach((el) => el.addEventListener("change", renderPeople));
+  window.samayaRenderPeople = renderPeople;
+  renderPeople();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  // Shared deterministic golden-day engine used by #golden, #calendar and #today.
+  const PROFILE_KEY = "samaya.birthProfile.v1";
+  const CALC_KEY = "samaya.goldenCalc.v1"; // { manualBirthDate: "YYYY-MM-DD" | "", useManual: boolean }
+  const STAR_KEY = "samaya.golden.v1";     // existing starred date keys
+
+  function read(key) {
+    try { return JSON.parse(window.localStorage.getItem(key)); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function isKey(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+  function parseKey(key) {
+    if (!isKey(key)) return null;
+    const p = key.split("-").map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return null;
+    return { y: p[0], m: p[1], d: p[2] };
+  }
+  function dateKey(d) {
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+  }
+  function localToday() { return dateKey(new Date()); }
+  // Integer day index built from calendar components only: no local timezone or DST shift.
+  function dayNumber(key) {
+    const p = parseKey(key);
+    return Date.UTC(p.y, p.m - 1, p.d) / 86400000;
+  }
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function dayOfYear(y, m, d) {
+    if (m === 2 && d === 29 && !isLeap(y)) d = 28;
+    return (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000 + 1;
+  }
+  function formatLong(key) {
+    const p = parseKey(key);
+    if (!p) return key;
+    return new Date(p.y, p.m - 1, p.d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  }
+  function compute(birthKey, targetKey) {
+    const b = parseKey(birthKey), t = parseKey(targetKey);
+    if (!b || !t) return null;
+    const ageDays = dayNumber(targetKey) - dayNumber(birthKey);
+    const personalDay = ((ageDays % 29) + 29) % 29 + 1;
+    const personalScore = Math.max(0, 60 - 7 * Math.abs(personalDay - 15));
+    const birthDoy = dayOfYear(t.y, b.m, b.d);
+    const targetDoy = dayOfYear(t.y, t.m, t.d);
+    const yearDays = isLeap(t.y) ? 366 : 365;
+    const rawDist = Math.abs(targetDoy - birthDoy);
+    const seasonDist = Math.min(rawDist, yearDays - rawDist);
+    const seasonScore = Math.max(0, 24 - seasonDist);
+    const score = Math.min(100, personalScore + seasonScore);
+    const label = score >= 60 ? "Golden day" : score >= 40 ? "Bright day" : score >= 20 ? "Steady day" : "Quiet day";
+    return {
+      birth: birthKey, target: targetKey, ageDays: ageDays,
+      personalDay: personalDay, personalScore: personalScore,
+      birthDoy: birthDoy, targetDoy: targetDoy, daysInYear: yearDays,
+      seasonDist: seasonDist, seasonScore: seasonScore,
+      score: score, label: label, isGolden: score >= 60
+    };
+  }
+  function upcoming(birthKey, fromKey, count, maxScan) {
+    const out = [];
+    const limit = maxScan || 400;
+    const start = parseKey(fromKey);
+    if (!birthKey || !start) return out;
+    for (let i = 0; i <= limit; i++) {
+      const d = new Date(start.y, start.m - 1, start.d + i);
+      const key = dateKey(d);
+      const r = compute(birthKey, key);
+      if (r && r.isGolden) {
+        out.push({ date: key, score: r.score, label: r.label });
+        if (out.length >= (count || 6)) break;
+      }
+    }
+    return out;
+  }
+  function calcState() {
+    const s = read(CALC_KEY);
+    return s && typeof s === "object" ? s : { manualBirthDate: "", useManual: false };
+  }
+  function profileBirth() {
+    const p = read(PROFILE_KEY);
+    return p && isKey(p.birthDate) && parseKey(p.birthDate) ? p.birthDate : "";
+  }
+  function effectiveBirthDate() {
+    const s = calcState();
+    if (s.useManual && isKey(s.manualBirthDate) && parseKey(s.manualBirthDate)) return s.manualBirthDate;
+    return profileBirth();
+  }
+  function starredDays() {
+    const s = read(STAR_KEY);
+    return Array.isArray(s) ? s : [];
+  }
+  function setStar(key, on) {
+    let s = starredDays();
+    if (on && s.indexOf(key) === -1) s.push(key);
+    if (!on) s = s.filter((k) => k !== key);
+    write(STAR_KEY, s);
+  }
+
+  function breakdownList(el, r) {
+    if (!el || !r) return;
+    el.textContent = "";
+    const rows = [
+      ["Inputs", formatLong(r.birth) + " → " + formatLong(r.target)],
+      ["ageDays (days from birth)", r.ageDays],
+      ["personalDay = (ageDays mod 29) + 1", r.personalDay],
+      ["personalScore = max(0, 60 − 7 × |day − 15|)", r.personalScore],
+      ["seasonDist (circular, in days)", r.seasonDist],
+      ["seasonScore = max(0, 24 − dist)", r.seasonScore],
+      ["score = min(100, personal + season)", r.score + " / 100"],
+      ["Golden? (60 or more)", r.isGolden ? "Yes, Golden day" : "No, " + r.label]
+    ];
+    rows.forEach((pair) => {
+      const li = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = pair[0];
+      const val = document.createElement("strong");
+      val.textContent = String(pair[1]);
+      li.append(label, val);
+      el.appendChild(li);
+    });
+  }
+  function resultBox(boxEl, scoreEl, labelEl, r) {
+    if (!boxEl) return;
+    boxEl.classList.toggle("is-golden", Boolean(r && r.isGolden));
+    if (scoreEl) scoreEl.textContent = r ? r.score + " / 100" : "—";
+    if (labelEl) labelEl.textContent = r ? r.label : "—";
+  }
+
+  function renderGolden() {
+    const birth = effectiveBirthDate();
+    const noProfile = document.getElementById("golden-no-profile");
+    const content = document.getElementById("golden-content");
+    if (!birth) {
+      if (noProfile) noProfile.hidden = false;
+      if (content) content.hidden = true;
+      return;
+    }
+    if (noProfile) noProfile.hidden = true;
+    if (content) content.hidden = false;
+
+    const s = calcState();
+    const profile = profileBirth();
+    const source = document.getElementById("golden-source");
+    if (source) {
+      source.textContent = "";
+      const span = document.createElement("span");
+      span.textContent = (s.useManual && profile && s.manualBirthDate !== profile)
+        ? "Using manual birth date " + formatLong(birth) + ". Your saved profile is unchanged."
+        : (s.useManual ? "Using manual birth date " + formatLong(birth) + "." : "Using your saved birth profile: " + formatLong(birth) + ".");
+      source.appendChild(span);
+      if (s.useManual && profile) {
+        const useProfile = document.createElement("button");
+        useProfile.type = "button";
+        useProfile.className = "btn btn-quiet btn-sm";
+        useProfile.textContent = "Use saved profile instead";
+        useProfile.addEventListener("click", () => {
+          write(CALC_KEY, { manualBirthDate: s.manualBirthDate, useManual: false });
+          renderAll();
+        });
+        source.appendChild(useProfile);
+      }
+      if (s.useManual) {
+        const saveProfile = document.createElement("button");
+        saveProfile.type = "button";
+        saveProfile.className = "btn btn-quiet btn-sm";
+        saveProfile.textContent = "Save this date to my birth profile";
+        saveProfile.addEventListener("click", () => {
+          const existing = read(PROFILE_KEY) || {};
+          const next = Object.assign({ name: "", birthTime: "", city: "", country: "", unknownTime: true }, existing, { birthDate: birth });
+          write(PROFILE_KEY, next);
+          write(CALC_KEY, { manualBirthDate: birth, useManual: false });
+          window.dispatchEvent(new Event("samaya:profile-updated"));
+          renderAll();
+        });
+        source.appendChild(saveProfile);
+      }
+    }
+
+    const today = localToday();
+    const todayResult = compute(birth, today);
+    resultBox(document.getElementById("golden-today-box"),
+      document.getElementById("golden-today-score"),
+      document.getElementById("golden-today-label"), todayResult);
+    const todayNote = document.getElementById("golden-today-note");
+    if (todayNote && todayResult) {
+      todayNote.textContent = todayResult.isGolden
+        ? "A day to give deliberate time to what matters. A planning cue, not a promise."
+        : "A day for your usual rhythm. You can still star any day below.";
+    }
+    breakdownList(document.getElementById("golden-today-breakdown"), todayResult);
+
+    const dateInput = document.getElementById("golden-date");
+    if (dateInput && !dateInput.value) dateInput.value = today;
+    const picked = dateInput && parseKey(dateInput.value) ? dateInput.value : today;
+    const pickedResult = compute(birth, picked);
+    resultBox(document.getElementById("golden-picked-box"),
+      document.getElementById("golden-picked-score"),
+      document.getElementById("golden-picked-label"), pickedResult);
+    breakdownList(document.getElementById("golden-picked-breakdown"), pickedResult);
+
+    const list = document.getElementById("golden-upcoming-list");
+    const empty = document.getElementById("golden-upcoming-empty");
+    const ups = upcoming(birth, today, 6, 400);
+    if (list) {
+      list.textContent = "";
+      ups.forEach((u) => {
+        const li = document.createElement("li");
+        li.className = "golden-up-item";
+        li.textContent = formatLong(u.date) + " · " + u.score + "/100";
+        list.appendChild(li);
+      });
+    }
+    if (empty) {
+      empty.hidden = ups.length > 0;
+      empty.textContent = "No golden days found in the next 400 days.";
+    }
+
+    const note = document.getElementById("golden-note");
+    if (note) note.textContent = "Same formula, next 30 days from today. Star any day to keep it on this device.";
+    const stars = starredDays();
+    const dayList = document.getElementById("golden-list");
+    if (dayList) {
+      dayList.textContent = "";
+      const tParts = parseKey(today);
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(tParts.y, tParts.m - 1, tParts.d + i);
+        const key = dateKey(d);
+        const r = compute(birth, key);
+        const starred = stars.indexOf(key) !== -1;
+
+        const li = document.createElement("li");
+        li.className = "golden-day" + (r.isGolden ? " is-golden" : "");
+        li.dataset.key = key;
+
+        const head = document.createElement("div");
+        head.className = "golden-day-head";
+        const num = document.createElement("span");
+        num.className = "golden-day-num";
+        num.textContent = String(d.getDate());
+        const weekday = document.createElement("span");
+        weekday.className = "golden-day-weekday";
+        weekday.textContent = d.toLocaleDateString(undefined, { weekday: "short" });
+        const badge = document.createElement("span");
+        badge.className = "golden-badge";
+        badge.textContent = "Golden";
+        badge.hidden = !r.isGolden;
+        const star = document.createElement("button");
+        star.type = "button";
+        star.className = "golden-star";
+        star.setAttribute("aria-label", (starred ? "Unstar " : "Star ") + formatLong(key));
+        star.setAttribute("aria-pressed", starred ? "true" : "false");
+        star.textContent = starred ? "★" : "☆";
+        star.addEventListener("click", () => {
+          setStar(key, !starred);
+          renderGolden();
+        });
+        head.append(num, weekday, badge, star);
+
+        const desc = document.createElement("p");
+        desc.className = "golden-day-desc";
+        desc.textContent = r.label + " · " + r.score + "/100";
+        li.append(head, desc);
+        dayList.appendChild(li);
+      }
+    }
+    const saved = document.getElementById("golden-saved");
+    if (saved) {
+      saved.textContent = stars.length
+        ? "Starred days: " + starredDays().map(formatLong).join(", ")
+        : "No starred days yet. Tap a star to save one.";
+    }
+  }
+
+  function decorateCalendar() {
+    const birth = effectiveBirthDate();
+    const line = document.getElementById("cal-golden-line");
+    const buttons = Array.from(document.querySelectorAll("#cal-days .cal-day[data-key]"));
+    buttons.forEach((btn) => {
+      const key = btn.dataset.key;
+      const r = birth ? compute(birth, key) : null;
+      const golden = Boolean(r && r.isGolden);
+      btn.classList.toggle("is-golden", golden);
+      const base = key + " " + formatLong(key);
+      btn.setAttribute("aria-label", golden ? base + ", Golden day, score " + r.score + " out of 100" : base);
+      btn.title = r ? r.label + " · " + r.score + "/100" : "";
+    });
+    const selectedKey = document.querySelector("#cal-days .cal-day.selected");
+    const sel = selectedKey && birth ? compute(birth, selectedKey.dataset.key) : null;
+    if (line) {
+      line.textContent = "";
+      if (!birth) {
+        line.textContent = "Golden day markings need a birth date.";
+        const a = document.createElement("a");
+        a.href = "#golden";
+        a.textContent = " Add one in Golden.";
+        line.appendChild(a);
+      } else if (sel) {
+        line.textContent = "✦ " + sel.label + " · " + sel.score + "/100 (same formula as Golden, birth date " + formatLong(birth) + ")";
+      }
+    }
+  }
+
+  function decorateToday() {
+    const birth = effectiveBirthDate();
+    const el = document.getElementById("today-golden-line");
+    if (!el) return;
+    el.textContent = "";
+    if (!birth) {
+      el.textContent = "Add a birth date to see your golden-day cue.";
+      const a = document.createElement("a");
+      a.href = "#golden";
+      a.textContent = " Open Golden.";
+      el.appendChild(a);
+      return;
+    }
+    const r = compute(birth, localToday());
+    const a = document.createElement("a");
+    a.href = "#golden";
+    a.textContent = "✦ Today: " + r.label + " · " + r.score + "/100";
+    el.appendChild(a);
+  }
+
+  function renderAll() {
+    renderGolden();
+    decorateCalendar();
+    decorateToday();
+  }
+
+  document.getElementById("golden-date").addEventListener("change", renderGolden);
+  document.getElementById("golden-calc").addEventListener("click", renderGolden);
+  document.getElementById("golden-go-profile").addEventListener("click", () => {
+    location.hash = "";
+    window.setTimeout(() => {
+      const edit = document.querySelector('#onboard [data-action="editProfile"]');
+      if (edit && edit.offsetParent !== null) edit.click();
+      const onboard = document.getElementById("onboard");
+      if (onboard) onboard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 30);
+  });
+  document.getElementById("golden-use-manual").addEventListener("click", () => {
+    const input = document.getElementById("golden-manual-birth");
+    const err = document.getElementById("golden-manual-error");
+    const val = input.value.trim();
+    const p = parseKey(val);
+    if (!p || val > localToday()) {
+      err.textContent = "Enter a valid birth date that is not in the future.";
+      err.classList.add("show");
+      return;
+    }
+    err.textContent = "";
+    err.classList.remove("show");
+    write(CALC_KEY, { manualBirthDate: val, useManual: true });
+    renderAll();
+  });
+  window.addEventListener("samaya:profile-updated", renderAll);
+  window.addEventListener("hashchange", renderAll);
+
+  window.samayaGolden = {
+    compute: compute, upcoming: upcoming, effectiveBirthDate: effectiveBirthDate,
+    profileBirth: profileBirth, renderGolden: renderGolden,
+    decorateCalendar: decorateCalendar, decorateToday: decorateToday, renderAll: renderAll
+  };
+  renderAll();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var btn = document.getElementById("install-app");
+  var deferred = null;
+
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferred = event;
+    if (btn) btn.hidden = false;
+  });
+  window.addEventListener("appinstalled", function () {
+    deferred = null;
+    if (btn) btn.hidden = true;
+  });
+  if (btn) {
+    btn.addEventListener("click", function () {
+      if (!deferred) return;
+      var promptEvent = deferred;
+      deferred = null;
+      btn.hidden = true;
+      if (typeof promptEvent.prompt === "function") promptEvent.prompt();
+      if (promptEvent.userChoice && typeof promptEvent.userChoice.then === "function") {
+        promptEvent.userChoice.then(function () { btn.hidden = true; });
+      }
+    });
+  }
+
+  // Offline support only on http(s)/localhost where service workers are available;
+  // file:// and unsupported browsers simply skip registration with no errors.
+  if ("serviceWorker" in navigator && location.protocol !== "file:" && window.isSecureContext !== false) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
